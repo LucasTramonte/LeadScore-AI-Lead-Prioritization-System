@@ -16,7 +16,7 @@ COPY --chown=app:app src ./src
 COPY --chown=app:app app ./app
 COPY --chown=app:app data/leads.csv ./data/leads.csv
 COPY --chown=app:app train_model.py ./
-RUN mkdir -p models && chown app:app models
+RUN mkdir -p models outputs && chown -R app:app /app
 USER app
 EXPOSE 8000 8501
 HEALTHCHECK --interval=30s --timeout=5s --start-period=20s \

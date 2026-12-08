@@ -78,6 +78,7 @@ class TrainingService:
                 )
             else:  # CatBoost
                 model = CatBoostClassifier(
+                    allow_writing_files=False,
                     iterations=trial.suggest_int('iterations', 100, 500),
                     learning_rate=trial.suggest_float('learning_rate', 0.01, 0.3),
                     depth=trial.suggest_int('depth', 3, 10),
@@ -167,6 +168,7 @@ class TrainingService:
                 )
             else:  # CatBoost
                 optimized_model = CatBoostClassifier(
+                    allow_writing_files=False,
                     **model_params, 
                     random_seed=self.random_state, 
                     verbose=False

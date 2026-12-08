@@ -407,8 +407,8 @@ if __name__ == "__main__":
     import uvicorn
     uvicorn.run(
         "src.integrations.webhook_handler:webhook_app",
-        host="0.0.0.0",
-        port=8001,
-        reload=True,
+        host=os.getenv("LEADSCORE_WEBHOOK_HOST", "127.0.0.1"),
+        port=int(os.getenv("LEADSCORE_WEBHOOK_PORT", "8001")),
+        reload=False,
         log_level="info"
     )

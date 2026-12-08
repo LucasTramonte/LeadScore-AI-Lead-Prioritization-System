@@ -1,5 +1,15 @@
 version: 2
 updates:
-  - { package-ecosystem: pip, directory: "/", schedule: { interval: weekly } }
-  - { package-ecosystem: github-actions, directory: "/", schedule: { interval: weekly } }
-  - { package-ecosystem: docker, directory: "/", schedule: { interval: weekly } }
+  - package-ecosystem: pip
+    directory: "/"
+    schedule: { interval: monthly }
+    groups: { python-deps: { patterns: ["*"] } }
+    ignore: [{ dependency-name: "*", update-types: ["version-update:semver-major"] }]
+  - package-ecosystem: github-actions
+    directory: "/"
+    schedule: { interval: monthly }
+    groups: { actions: { patterns: ["*"] } }
+  - package-ecosystem: docker
+    directory: "/"
+    schedule: { interval: monthly }
+    ignore: [{ dependency-name: "python", update-types: ["version-update:semver-major", "version-update:semver-minor"] }]

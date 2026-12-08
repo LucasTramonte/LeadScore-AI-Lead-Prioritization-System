@@ -64,6 +64,7 @@ class ModelTrainer:
         """
         return {
             'CatBoost': CatBoostClassifier(
+                allow_writing_files=False,
                 iterations=500,
                 learning_rate=0.1,
                 depth=6,
