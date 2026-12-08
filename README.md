@@ -13,6 +13,7 @@ Estimates how likely a B2B sales lead is to convert and ranks leads into **High*
 ## Table of contents
 
 - [Results](#results)
+- [KPIs and business strategy](#kpis-and-business-strategy)
 - [Quick start](#quick-start)
 - [Usage](#usage)
 - [Evaluation methodology](#evaluation-methodology)
@@ -33,10 +34,30 @@ KPIs, Pareto/gain analysis, calibration, forecast error and the logistic-regress
 | Gradient Boosting | 0.625 ± 0.076 | 0.636 (0.568 – 0.704) |
 | Logistic Regression | 0.571 ± 0.051 | 0.570 (0.498 – 0.633) |
 
-- **Ranking value:** contacting the top 20% of leads by score captures ~31% of conversions (95% CI 25–36%) versus 20% at random (about 5 extra conversions per 100 leads contacted); top-decile lift is 1.53.
-- **Monthly forecast:** expected conversions per month have a MAPE of ~21% (WAPE 18%), about the same as always predicting the average (23%). Treat the model as a ranker, not a forecaster.
-- **Calibration:** ECE 0.046 for the best model; recalibration did not help.
-- **Main caveat:** `days_since_first_touch` carries most of the signal (AUC drops to 0.57 without it) and its timing relative to the outcome is undocumented, so it may leak. The dataset has no cycle time or revenue columns, so revenue figures are a proxy.
+## KPIs and business strategy
+
+A lead score is only worth building if it changes who the sales team calls first. So the KPIs here measure that, not just AUC. Every number comes from out-of-fold predictions (each lead is scored by a model that never saw its company), with 95% intervals from a company-level bootstrap. The base conversion rate is 48%.
+
+| If the team works the top... | Conversions captured | Random order would give | Extra conversions per 100 leads contacted |
+|---|---|---|---|
+| 10% of leads | 15% (12–20%) | 10% | 2.5 (1.0–4.3) |
+| 20% | 31% (25–36%) | 20% | 5.1 (2.2–7.2) |
+| 30% | 42% (36–49%) | 30% | 5.9 (3.2–8.5) |
+| 50% | 60% (54–67%) | 50% | 5.0 (2.1–8.1) |
+
+Two more ways to read the same thing. Top-decile lift is 1.53. And to reach 50% of all conversions you need to work 36% of the leads (random order: 50%); for 80% you need 73%.
+
+**What this means for a sales team**
+
+- **Use the score to order the queue, not to throw leads away.** The bottom half of the ranking still holds about 40% of conversions. Dropping those leads would cost real revenue, so push them to cheaper channels (nurture emails, light follow-up) instead of ignoring them.
+- **Spend scarce time at the top.** The gain is steepest for the first 30% of leads. Past that, each extra call adds less over random, so that is the natural cut-off for expensive actions like demos and senior-rep calls.
+- **Set the cut-off with your own numbers.** Multiply the extra conversions per 100 contacts by your average deal value, and compare it with the cost of 100 contacts. If the first is bigger, contact the next slice. The intervals are wide (300 leads), so treat the table as a range.
+- **Prove it with a hold-out before relying on it.** Keep about 10% of incoming leads unscored for a quarter and compare conversion rates. That is the only way to know the lift survives outside this dataset.
+- **Do not use it to forecast revenue.** Predicted monthly conversions have a MAPE of about 21% (WAPE 18%, MAE about 2 conversions), no better than always predicting the average (23%). The revenue-weighted version is similar (MAPE 25%). The data has no deal values or cycle times, so any revenue figure here is a proxy.
+
+**Why the lift is modest.** Out-of-fold AUC is 0.65 (0.585–0.717). The model is calibrated (ECE 0.046) but it does not separate leads sharply. Most of the signal sits in `days_since_first_touch`: AUC falls to 0.57 without it, and the dataset does not say when that field was recorded relative to the outcome, so it may leak. Check this in your own CRM before trusting the scores.
+
+**Which factors matter.** The logistic-regression odds-ratio table in the report shows the direction and uncertainty of each feature. Only 5 of 32 coefficients are significant at 5% (without multiple-testing correction), which fits a 300-lead sample. Read them as hints for what to test, not as proof of cause.
 
 The model chosen by `train_model.py` (grouped CV plus Optuna search) can differ from the table; see the metadata saved next to each model.
 
