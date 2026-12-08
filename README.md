@@ -8,6 +8,8 @@
 
 Estimates how likely a B2B sales lead is to convert and ranks leads into **High**, **Medium** and **Low** priority. It ships a leakage-aware evaluation, a hardened REST API, a Streamlit dashboard, Docker packaging and CI.
 
+![Hand-drawn overview: leads are ranked by score and sales works the list from the top; the top 30% of leads bring 42% of sales](docs/img/overview.png)
+
 > **Status:** proof of concept on a small dataset (300 leads, 94 companies). Predictive power is modest; read the [PDF report](docs/LeadScore_AI_Report.pdf) before drawing business conclusions.
 
 ## Table of contents
