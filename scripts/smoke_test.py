@@ -1,12 +1,18 @@
 """Post-deploy smoke test: health + one valid score + one rejected payload. Stdlib only."""
+import importlib.util
 import json
 import os
 import sys
 import urllib.error
 import urllib.request
 
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
-from src.core import constants as C  # noqa: E402
+# Load constants.py directly so the smoke test needs no third-party packages.
+_spec = importlib.util.spec_from_file_location(
+    "constants", os.path.join(os.path.dirname(__file__), "..", "src", "core", "constants.py")
+)
+C = importlib.util.module_from_spec(_spec)
+sys.modules["constants"] = C
+_spec.loader.exec_module(C)
 
 URL = os.getenv("LEADSCORE_API_URL", "http://127.0.0.1:8000")
 KEY = os.getenv("LEADSCORE_API_KEY", "")

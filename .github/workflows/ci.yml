@@ -37,7 +37,6 @@ jobs:
       - name: Build and smoke-test the stack
         run: |
           docker compose build
-          docker compose up -d --wait api
-          pip install -q pyyaml pydantic
+          docker compose up -d --wait api || { docker compose logs train api; exit 1; }
           python scripts/smoke_test.py
           docker compose down -v
