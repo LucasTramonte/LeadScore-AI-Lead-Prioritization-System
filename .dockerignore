@@ -1,0 +1,13 @@
+.git
+.venv
+__pycache__
+*.pyc
+catboost_info
+outputs
+notebooks
+docs
+tests
+data/raw
+data/processed
+models/*/
+.env

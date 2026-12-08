@@ -4,17 +4,36 @@ Handles saving and loading of trained models and associated artifacts.
 """
 
 import pandas as pd
-import numpy as np
-from typing import Dict, Any, Optional, Tuple
+from typing import Dict, Any, Optional
 import logging
+import hashlib
 import joblib
 import json
-import pickle
+import os
+import re
 from pathlib import Path
 from datetime import datetime
 import yaml
 
+from ..core.config_manager import get_config
+
 logger = logging.getLogger(__name__)
+
+# Model names are plain directory names inside the models directory: no separators, no "..".
+MODEL_NAME_PATTERN = re.compile(r'^[A-Za-z0-9][A-Za-z0-9_.-]{0,127}$')
+ARTIFACT_FILES = ("pipeline.joblib", "feature_artifacts.joblib")
+
+
+class ModelIntegrityError(RuntimeError):
+    """Raised when a model artifact is missing its checksum or does not match it."""
+
+
+def sha256_of(path: Path) -> str:
+    digest = hashlib.sha256()
+    with open(path, 'rb') as handle:
+        for chunk in iter(lambda: handle.read(1024 * 1024), b''):
+            digest.update(chunk)
+    return digest.hexdigest()
 
 
 class ModelPersistence:
@@ -30,9 +49,10 @@ class ModelPersistence:
         Args:
             config: Configuration dictionary with paths and settings
         """
-        self.config = config or {}
+        # Without an explicit config, use the global one (honors LEADSCORE_MODELS_DIR).
+        self.config = config or get_config().get_model_config()
         self.models_dir = Path(self.config.get('models_dir', 'models'))
-        self.models_dir.mkdir(exist_ok=True)
+        self.models_dir.mkdir(parents=True, exist_ok=True)
         
     def save_model_artifacts(self, training_results: Dict[str, Any], 
                            model_name: str = None) -> str:
@@ -52,6 +72,9 @@ class ModelPersistence:
             best_model_name = training_results['best_model_name'].replace(' ', '_')
             model_name = f"leadscore_{best_model_name.lower()}_{timestamp}"
         
+        if not MODEL_NAME_PATTERN.match(model_name) or '..' in model_name:
+            raise ValueError(f"Invalid model name: {model_name!r}")
+
         # Create model directory
         model_dir = self.models_dir / model_name
         model_dir.mkdir(exist_ok=True)
@@ -81,16 +104,18 @@ class ModelPersistence:
             'optimal_thresholds': training_results['optimal_thresholds'],
             'training_stats': training_results['training_stats'],
             'version': '1.0.0',
-            'framework_versions': self._get_framework_versions()
+            'framework_versions': self._get_framework_versions(),
+            # Checked before the joblib (pickle) files are loaded, see load_model_artifacts.
+            'artifact_sha256': {name: sha256_of(model_dir / name) for name in ARTIFACT_FILES},
         }
         
         metadata_path = model_dir / "metadata.json"
-        with open(metadata_path, 'w') as f:
+        with open(metadata_path, 'w', encoding='utf-8') as f:
             json.dump(metadata, f, indent=2, default=str)
         
         # Save configuration
         config_path = model_dir / "config.yaml"
-        with open(config_path, 'w') as f:
+        with open(config_path, 'w', encoding='utf-8') as f:
             yaml.dump(self.config, f, default_flow_style=False)
         
         # Create model info summary
@@ -99,34 +124,61 @@ class ModelPersistence:
         logger.info(f"Model artifacts saved successfully to {model_dir}")
         return str(model_dir)
     
+    def _resolve_model_dir(self, model_name: str) -> Path:
+        """Map a model name to its directory, refusing anything outside the models dir."""
+        if not isinstance(model_name, str) or not MODEL_NAME_PATTERN.match(model_name) or '..' in model_name:
+            raise ValueError("Invalid model name: use only letters, digits, '_', '-' and '.'")
+        root = self.models_dir.resolve()
+        model_dir = (root / model_name).resolve()
+        if model_dir.parent != root:
+            raise ValueError("Invalid model name")
+        if not model_dir.is_dir():
+            raise FileNotFoundError(f"Model directory not found: {model_dir}")
+        return model_dir
+
+    @staticmethod
+    def _verify_integrity(model_dir: Path) -> None:
+        """Check artifact checksums before unpickling anything.
+
+        joblib files are pickles: loading a tampered one runs arbitrary code. Models
+        without recorded checksums are refused unless LEADSCORE_ALLOW_UNSIGNED_MODELS=1.
+        """
+        if os.getenv("LEADSCORE_ALLOW_UNSIGNED_MODELS") == "1":
+            logger.warning("Integrity checks disabled by LEADSCORE_ALLOW_UNSIGNED_MODELS")
+            return
+        metadata_path = model_dir / "metadata.json"
+        expected = {}
+        if metadata_path.exists():
+            with open(metadata_path, 'r', encoding='utf-8') as handle:
+                expected = json.load(handle).get('artifact_sha256', {})
+        for name in ARTIFACT_FILES:
+            if name not in expected:
+                raise ModelIntegrityError(f"No checksum recorded for {name}; retrain the model")
+            actual = sha256_of(model_dir / name)
+            if actual != expected[name]:
+                raise ModelIntegrityError(f"Checksum mismatch for {name}; the file was modified")
+
     def load_model_artifacts(self, model_path: str) -> Dict[str, Any]:
         """
         Load complete model artifacts.
         
         Args:
-            model_path: Path to model directory or specific model name
+            model_path: Model name (a directory inside the models directory)
             
         Returns:
             Dictionary with loaded model artifacts
         """
-        # Handle both full paths and model names
-        if Path(model_path).is_absolute() or '/' in model_path:
-            model_dir = Path(model_path)
-        else:
-            model_dir = self.models_dir / model_path
-        
-        if not model_dir.exists():
-            raise FileNotFoundError(f"Model directory not found: {model_dir}")
-        
+        model_dir = self._resolve_model_dir(model_path)
         logger.info(f"Loading model artifacts from {model_dir}")
-        
+        self._verify_integrity(model_dir)
+
         # Load pipeline
         pipeline_path = model_dir / "pipeline.joblib"
         if not pipeline_path.exists():
             raise FileNotFoundError(f"Pipeline file not found: {pipeline_path}")
-        
+
         pipeline = joblib.load(pipeline_path)
-        
+
         # Load feature artifacts
         feature_path = model_dir / "feature_artifacts.joblib"
         if not feature_path.exists():
@@ -137,7 +189,7 @@ class ModelPersistence:
         # Load metadata
         metadata_path = model_dir / "metadata.json"
         if metadata_path.exists():
-            with open(metadata_path, 'r') as f:
+            with open(metadata_path, 'r', encoding='utf-8') as f:
                 metadata = json.load(f)
         else:
             logger.warning("Metadata file not found, using defaults")
@@ -146,7 +198,7 @@ class ModelPersistence:
         # Load configuration
         config_path = model_dir / "config.yaml"
         if config_path.exists():
-            with open(config_path, 'r') as f:
+            with open(config_path, 'r', encoding='utf-8') as f:
                 config = yaml.safe_load(f)
         else:
             logger.warning("Config file not found, using defaults")
@@ -178,7 +230,7 @@ class ModelPersistence:
                 
                 if metadata_path.exists():
                     try:
-                        with open(metadata_path, 'r') as f:
+                        with open(metadata_path, 'r', encoding='utf-8') as f:
                             metadata = json.load(f)
                         
                         # Extract key information
@@ -234,10 +286,10 @@ class ModelPersistence:
         Returns:
             True if deletion was successful
         """
-        model_dir = self.models_dir / model_name
-        
-        if not model_dir.exists():
-            logger.warning(f"Model {model_name} not found")
+        try:
+            model_dir = self._resolve_model_dir(model_name)
+        except (ValueError, FileNotFoundError) as error:
+            logger.warning(f"Refusing to delete model {model_name!r}: {error}")
             return False
         
         try:
@@ -295,7 +347,7 @@ class ModelPersistence:
         }
         
         info_path = export_dir / f"{model_name}_deployment_info.json"
-        with open(info_path, 'w') as f:
+        with open(info_path, 'w', encoding='utf-8') as f:
             json.dump(deployment_info, f, indent=2)
         
         logger.info(f"Model exported for deployment to {deployment_path}")
@@ -358,8 +410,8 @@ class ModelPersistence:
             metrics = training_results['model_comparison'][best_model]
             summary_lines.extend([
                 f"- **Test AUC:** {metrics['test_auc']:.4f}",
-                f"- **CV AUC:** {metrics['cv_mean']:.4f} ± {metrics['cv_std']:.4f}",
-                f"- **Overfitting Gap:** {metrics['overfitting_gap']:.4f}",
+                f"- **CV AUC:** {metrics.get('cv_mean', float('nan')):.4f} ± {metrics.get('cv_std', float('nan')):.4f}",
+                f"- **Overfitting Gap:** {metrics.get('overfitting_gap', float('nan')):.4f}",
             ])
         
         # Add thresholds
@@ -393,11 +445,11 @@ class ModelPersistence:
         for model_name, metrics in training_results['model_comparison'].items():
             summary_lines.append(
                 f"| {model_name} | {metrics['test_auc']:.4f} | "
-                f"{metrics['cv_mean']:.4f} ± {metrics['cv_std']:.4f} | "
-                f"{metrics['overfitting_gap']:.4f} |"
+                f"{metrics.get('cv_mean', float('nan')):.4f} ± {metrics.get('cv_std', float('nan')):.4f} | "
+                f"{metrics.get('overfitting_gap', float('nan')):.4f} |"
             )
         
         # Save summary
         summary_path = model_dir / "README.md"
-        with open(summary_path, 'w') as f:
+        with open(summary_path, 'w', encoding='utf-8') as f:
             f.write('\n'.join(summary_lines))

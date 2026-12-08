@@ -4,9 +4,8 @@ Centralized configuration management for LeadScore AI system.
 
 import os
 import yaml
-import json
 from pathlib import Path
-from typing import Dict, Any, Optional
+from typing import Dict, Any
 import logging
 
 logger = logging.getLogger(__name__)
@@ -36,22 +35,22 @@ class ConfigManager:
             # Load base configuration
             base_config_path = self.config_dir / "base_config.yaml"
             if base_config_path.exists():
-                with open(base_config_path, 'r') as f:
+                with open(base_config_path, 'r', encoding='utf-8') as f:
                     self._config = yaml.safe_load(f) or {}
             
             # Load environment-specific configuration
             env_config_path = self.config_dir / f"{self.environment}_config.yaml"
             if env_config_path.exists():
-                with open(env_config_path, 'r') as f:
+                with open(env_config_path, 'r', encoding='utf-8') as f:
                     env_config = yaml.safe_load(f) or {}
                     self._deep_merge(self._config, env_config)
             
             # Load model configuration if exists
             model_config_path = self.config_dir / "model_config.yaml"
             if model_config_path.exists():
-                with open(model_config_path, 'r') as f:
+                with open(model_config_path, 'r', encoding='utf-8') as f:
                     model_config = yaml.safe_load(f) or {}
-                    self._config['model'] = model_config
+                    self._deep_merge(self._config, model_config)
             
             # Override with environment variables
             self._load_env_overrides()
@@ -76,13 +75,23 @@ class ConfigManager:
             'LEADSCORE_DATA_PATH': ['data', 'path'],
             'LEADSCORE_MODELS_DIR': ['model', 'models_dir'],
             'LEADSCORE_LOG_LEVEL': ['logging', 'level'],
+            'LEADSCORE_API_HOST': ['api', 'host'],
             'LEADSCORE_API_PORT': ['api', 'port'],
-            'LEADSCORE_WEBHOOK_PORT': ['webhook', 'port']
+            'LEADSCORE_WEBHOOK_HOST': ['webhook', 'host'],
+            'LEADSCORE_WEBHOOK_PORT': ['webhook', 'port'],
+            'LEADSCORE_CORS_ORIGINS': ['security', 'allowed_origins'],
         }
+        int_paths = {('api', 'port'), ('webhook', 'port')}
+        list_paths = {('security', 'allowed_origins')}
         
         for env_var, config_path in env_mappings.items():
             value = os.getenv(env_var)
             if value:
+                key = tuple(config_path)
+                if key in int_paths:
+                    value = int(value)
+                elif key in list_paths:
+                    value = [item.strip() for item in value.split(',') if item.strip()]
                 self._set_nested_value(self._config, config_path, value)
     
     def _set_nested_value(self, config: Dict, path: list, value: Any):
@@ -221,7 +230,7 @@ class ConfigManager:
         Args:
             file_path: Path to save configuration
         """
-        with open(file_path, 'w') as f:
+        with open(file_path, 'w', encoding='utf-8') as f:
             yaml.dump(self._config, f, default_flow_style=False)
 
 

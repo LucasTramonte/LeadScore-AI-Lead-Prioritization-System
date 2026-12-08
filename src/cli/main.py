@@ -7,8 +7,6 @@ import argparse
 import sys
 import logging
 import json
-from pathlib import Path
-from typing import Dict, Any
 
 import pandas as pd
 from sklearn.metrics import roc_auc_score, average_precision_score
@@ -120,7 +118,7 @@ def train_model(args):
         config = {}
         if args.config:
             import yaml
-            with open(args.config, 'r') as f:
+            with open(args.config, 'r', encoding='utf-8') as f:
                 config = yaml.safe_load(f)
         
         # Load data
@@ -282,7 +280,7 @@ def evaluate_model(args):
                 'total_samples': len(results_with_truth),
                 'overall_conversion_rate': float(y_true.mean())
             }
-            with open(args.output, 'w') as f:
+            with open(args.output, 'w', encoding='utf-8') as f:
                 json.dump(evaluation_report, f, indent=2, default=str)
             logger.info(f"Evaluation report saved to: {args.output}")
         
@@ -402,7 +400,7 @@ def validate_data(args):
                 'validation_results': {'is_valid': is_valid, 'errors': validation_errors},
                 'quality_report': quality_report
             }
-            with open(args.output, 'w') as f:
+            with open(args.output, 'w', encoding='utf-8') as f:
                 json.dump(report, f, indent=2, default=str)
             logger.info(f"Validation report saved to: {args.output}")
         

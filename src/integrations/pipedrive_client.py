@@ -7,7 +7,6 @@ import requests
 import logging
 from typing import Dict, List, Optional, Any
 from datetime import datetime
-import json
 
 logger = logging.getLogger(__name__)
 

@@ -1,0 +1,3 @@
+model,auc_plain_stratified,auc_grouped,auc_without_days_since_first_touch
+Logistic Regression,0.5782227441866625,0.5707024165766045,0.5247773125081828
+Random Forest,0.6359311271783465,0.6438020738410591,0.5727156181175789

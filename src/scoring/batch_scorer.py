@@ -4,7 +4,6 @@ Handles large-scale lead scoring operations with performance optimization.
 """
 
 import pandas as pd
-import numpy as np
 from typing import Dict, Any, Optional, List
 import logging
 from pathlib import Path

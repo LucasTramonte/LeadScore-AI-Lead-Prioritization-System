@@ -5,15 +5,12 @@ Orchestrates the complete training pipeline with hyperparameter optimization.
 
 import logging
 import pandas as pd
-import numpy as np
 from typing import Dict, Any, List, Optional
 import warnings
 warnings.filterwarnings('ignore')
 
-from sklearn.model_selection import train_test_split, cross_val_score
 from sklearn.pipeline import Pipeline
 from sklearn.ensemble import RandomForestClassifier, GradientBoostingClassifier
-from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import roc_auc_score
 from catboost import CatBoostClassifier
 import optuna
@@ -45,6 +42,7 @@ class TrainingService:
         self.data_validator = DataValidator(self.config.get_data_config())
         self.model_trainer = ModelTrainer(self.config.to_dict())
         self.model_persistence = ModelPersistence(self.config.get_model_config())
+        self.random_state = self.config.get('model.random_state', 42)
         
     
     def optimize_hyperparameters(self, X_train: pd.DataFrame, y_train: pd.Series, 
@@ -95,15 +93,10 @@ class TrainingService:
             ])
             
             # Cross-validation
-            cv_scores = cross_val_score(
-                pipeline, X_train, y_train, 
-                cv=self.config.get('model.cv_folds', 5), 
-                scoring='roc_auc', n_jobs=-1
-            )
-            return cv_scores.mean()
+            return self.model_trainer.cv_auc(pipeline, X_train, y_train).mean()
         
         # Run optimization
-        study = optuna.create_study(direction='maximize', sampler=TPESampler(seed=42))
+        study = optuna.create_study(direction='maximize', sampler=TPESampler(seed=self.random_state))
         study.optimize(objective, n_trials=n_trials, show_progress_bar=True)
         
         logger.info(f"Best hyperparameters found:")
@@ -113,18 +106,20 @@ class TrainingService:
         
         return study.best_params
     
-    def run_training_pipeline(self, model_name: Optional[str] = None, 
-                            n_trials: int = 50) -> Dict[str, Any]:
+    def run_training_pipeline(self, model_name: Optional[str] = None,
+                            n_trials: Optional[int] = None) -> Dict[str, Any]:
         """
         Run the complete training pipeline with hyperparameter optimization.
         
         Args:
             model_name: Name for the saved model
-            n_trials: Number of optimization trials
-            
+            n_trials: Number of optimization trials (default: model.optimization_trials in config)
+
         Returns:
             Training results summary
         """
+        if n_trials is None:
+            n_trials = self.config.get('model.optimization_trials', 50)
         logger.info("Starting LeadScore AI optimized model training...")
         
         try:
@@ -146,9 +141,7 @@ class TrainingService:
             
             # Get prepared data for hyperparameter optimization
             X, y, training_stats = self.model_trainer.prepare_data(df)
-            X_train, X_test, y_train, y_test = train_test_split(
-                X, y, test_size=0.2, random_state=42, stratify=y
-            )
+            X_train, X_test, y_train, y_test = self.model_trainer.split_data(X, y)
             
             # Get feature sets from the trained model
             feature_sets = self.model_trainer.feature_engineer.get_final_feature_set()
@@ -164,18 +157,18 @@ class TrainingService:
             if model_type == 'RandomForest':
                 optimized_model = RandomForestClassifier(
                     **model_params, 
-                    random_state=42, 
+                    random_state=self.random_state,
                     class_weight='balanced'
                 )
             elif model_type == 'GradientBoosting':
                 optimized_model = GradientBoostingClassifier(
-                    **model_params, 
-                    random_state=42
+                    **model_params,
+                    random_state=self.random_state
                 )
             else:  # CatBoost
                 optimized_model = CatBoostClassifier(
                     **model_params, 
-                    random_seed=42, 
+                    random_seed=self.random_state, 
                     verbose=False
                 )
             
@@ -188,26 +181,33 @@ class TrainingService:
             
             # Train and evaluate optimized model
             optimized_pipeline.fit(X_train, y_train)
-            optimized_test_proba = optimized_pipeline.predict_proba(X_test)[:, 1]
-            optimized_auc = roc_auc_score(y_test, optimized_test_proba)
-            
-            logger.info(f"Optimized {model_type} AUC: {optimized_auc:.4f}")
-            
-            # Compare with baseline
-            best_baseline_auc = max([result['test_auc'] for result in baseline_results['model_comparison'].values()])
-            
-            # Use optimized model if it's better
-            if optimized_auc > best_baseline_auc:
-                logger.info(f"Optimized model is better ({optimized_auc:.4f} vs {best_baseline_auc:.4f})")
+            optimized_train_auc = roc_auc_score(y_train, optimized_pipeline.predict_proba(X_train)[:, 1])
+            optimized_auc = roc_auc_score(y_test, optimized_pipeline.predict_proba(X_test)[:, 1])
+            optimized_cv = self.model_trainer.cv_auc(optimized_pipeline, X_train, y_train)
+
+            logger.info(
+                f"Optimized {model_type} - Test AUC: {optimized_auc:.4f}, "
+                f"CV AUC: {optimized_cv.mean():.4f} ± {optimized_cv.std():.4f}"
+            )
+
+            # Compare with the baseline by cross-validated AUC (not by test AUC),
+            # so the held-out test set is never used to pick a model.
+            baseline_best = baseline_results['model_comparison'][baseline_results['best_model_name']]
+            best_baseline_cv = baseline_best['cv_mean']
+            best_baseline_auc = baseline_best['test_auc']
+            use_optimized = optimized_cv.mean() > best_baseline_cv
+
+            if use_optimized:
+                logger.info(f"Optimized model is better (CV AUC {optimized_cv.mean():.4f} vs {best_baseline_cv:.4f})")
                 final_pipeline = optimized_pipeline
                 final_model_name = f"Optimized_{model_type}"
                 final_auc = optimized_auc
             else:
-                logger.info(f"Baseline model is better ({best_baseline_auc:.4f} vs {optimized_auc:.4f})")
+                logger.info(f"Baseline model is better (CV AUC {best_baseline_cv:.4f} vs {optimized_cv.mean():.4f})")
                 final_pipeline = baseline_results['best_pipeline']
                 final_model_name = baseline_results['best_model_name']
                 final_auc = best_baseline_auc
-            
+
             # Save the best model
             if model_name is None:
                 model_name = f"leadscore_{final_model_name.lower().replace(' ', '_')}_{pd.Timestamp.now().strftime('%Y%m%d_%H%M%S')}"
@@ -223,9 +223,13 @@ class TrainingService:
             }
             
             # Add optimized model results if used
-            if optimized_auc > best_baseline_auc:
+            if use_optimized:
                 final_results['model_comparison'][final_model_name] = {
+                    'train_auc': optimized_train_auc,
                     'test_auc': optimized_auc,
+                    'cv_mean': float(optimized_cv.mean()),
+                    'cv_std': float(optimized_cv.std()),
+                    'overfitting_gap': optimized_train_auc - optimized_auc,
                     'hyperparameters': best_params
                 }
             
@@ -239,7 +243,7 @@ class TrainingService:
                 'model_saved_as': model_name,
                 'final_auc': final_auc,
                 'baseline_auc': best_baseline_auc,
-                'optimized_auc': optimized_auc if optimized_auc > best_baseline_auc else None,
+                'optimized_auc': optimized_auc if use_optimized else None,
                 'best_params': best_params,
                 'model_path': model_path,
                 'training_stats': baseline_results['training_stats']

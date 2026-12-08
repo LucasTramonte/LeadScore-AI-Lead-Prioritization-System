@@ -8,6 +8,8 @@ import numpy as np
 from typing import Dict, List, Any, Optional, Tuple
 import logging
 
+from ..core import constants
+
 logger = logging.getLogger(__name__)
 
 
@@ -34,49 +36,12 @@ class DataValidator:
             Dictionary with validation rules
         """
         return {
-            'required_columns': [
-                'segmento', 'faturamento_anual_milhoes', 'numero_SKUs', 'exporta',
-                'margem_media_setor', 'contact_role', 'lead_source', 'crm_stage',
-                'emails_enviados', 'emails_abertos', 'emails_respondidos',
-                'reunioes_realizadas', 'download_whitepaper', 'demo_solicitada',
-                'problemas_reportados_precificacao', 'urgencia_projeto',
-                'days_since_first_touch'
-            ],
-            'numeric_ranges': {
-                'faturamento_anual_milhoes': {'min': 0, 'max': 1000},
-                'numero_SKUs': {'min': 0, 'max': 10000},
-                'margem_media_setor': {'min': 0, 'max': 100},
-                'emails_enviados': {'min': 0, 'max': 100},
-                'emails_abertos': {'min': 0, 'max': 100},
-                'emails_respondidos': {'min': 0, 'max': 100},
-                'reunioes_realizadas': {'min': 0, 'max': 50},
-                'days_since_first_touch': {'min': 0, 'max': 1000}
-            },
-            'categorical_values': {
-                'segmento': [
-                    'Alimentos & Bebidas', 'Químicos & Plásticos', 'Metalurgia',
-                    'Máquinas & Equipamentos', 'Construção Civil', 'Energia & Utilities',
-                    'Bens de Consumo'
-                ],
-                'contact_role': [
-                    'Analista de Preços', 'Diretor Financeiro (CFO)', 'Diretor de Operações',
-                    'Gerente Financeiro', 'Coordenador de Custos'
-                ],
-                'lead_source': [
-                    'Evento Setorial', 'Indicação de Cliente', 'Inbound (Site)',
-                    'Prospecção Ativa'
-                ],
-                'crm_stage': [
-                    'Novo', 'Qualificado Marketing', 'Qualificado Vendas', 'Proposta',
-                    'Negociação'
-                ]
-            },
-            'binary_columns': [
-                'exporta', 'download_whitepaper', 'demo_solicitada',
-                'problemas_reportados_precificacao', 'urgencia_projeto'
-            ]
+            'required_columns': list(constants.REQUIRED_COLUMNS),
+            'numeric_ranges': {k: dict(v) for k, v in constants.NUMERIC_RANGES.items()},
+            'categorical_values': {k: list(v) for k, v in constants.CATEGORICAL_VALUES.items()},
+            'binary_columns': list(constants.BINARY_FEATURES),
         }
-    
+
     def validate_schema(self, df: pd.DataFrame) -> Tuple[bool, List[str]]:
         """
         Validate DataFrame schema against required columns.

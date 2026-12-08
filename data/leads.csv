@@ -1,0 +1,301 @@
+lead_id,company_group,created_at,segmento,faturamento_anual_milhoes,numero_SKUs,exporta,margem_media_setor,contact_role,lead_source,crm_stage,emails_enviados,emails_abertos,emails_respondidos,reunioes_realizadas,download_whitepaper,demo_solicitada,problemas_reportados_precificacao,urgencia_projeto,days_since_first_touch,converted
+L0001,G071,2025-03-14,Bens de Consumo,9.0,1031,0,8,Gerente Comercial,Inbound (Site),Novo,5,3,1,0,0,0,0,0,111,0
+L0002,G020,2025-10-22,Máquinas & Equipamentos,59.2,4082,1,12,Analista de Precificação,Evento Setorial,Novo,2,1,0,0,1,0,0,0,97,1
+L0003,G033,2025-07-27,Energia & Utilities,29.9,98,0,18,Gerente Comercial,Indicação de Cliente,Proposta,2,2,1,1,0,0,0,0,47,1
+L0004,G004,2024-12-31,Energia & Utilities,42.4,1136,0,20,Coordenador de Custos,Evento Setorial,Novo,6,2,0,2,1,0,0,0,104,1
+L0005,G065,2025-03-29,Energia & Utilities,42.7,2820,1,18,Gerente Financeiro,Inbound (Site),Novo,7,4,1,0,0,0,0,0,7,1
+L0006,G035,2025-01-12,Químicos & Plásticos,47.0,2984,0,15,Gerente Comercial,Conteúdo Técnico,Negociação,8,4,0,1,0,1,0,0,134,1
+L0007,G032,2025-05-10,Energia & Utilities,29.4,844,1,8,Diretor de Operações,Prospecção Ativa,Qualificado Marketing,4,1,1,1,0,0,1,1,175,1
+L0008,G015,2025-04-11,Alimentos & Bebidas,26.2,2621,1,22,Coordenador de Custos,Conteúdo Técnico,Novo,2,2,0,1,1,0,0,0,100,0
+L0009,G060,2025-08-17,Alimentos & Bebidas,30.9,2630,0,8,Gerente Financeiro,Indicação de Cliente,Qualificado Vendas,4,0,0,0,0,0,0,1,1,0
+L0010,G074,2025-10-12,Energia & Utilities,27.7,3194,1,25,Gerente Comercial,Prospecção Ativa,Novo,3,2,0,2,0,0,1,0,222,0
+L0011,G092,2025-01-07,Metalurgia,33.5,1271,1,20,Coordenador de Custos,Conteúdo Técnico,Negociação,1,1,0,2,1,0,0,0,229,0
+L0012,G073,2025-03-12,Bens de Consumo,13.5,680,0,20,Diretor de Operações,Prospecção Ativa,Qualificado Marketing,6,6,0,1,0,0,1,0,27,0
+L0013,G039,2025-01-09,Construção Civil,51.9,3512,0,8,Gerente Comercial,Indicação de Cliente,Proposta,6,4,0,2,0,0,0,0,204,0
+L0014,G017,2025-01-03,Alimentos & Bebidas,18.0,3040,0,12,Diretor Financeiro (CFO),Evento Setorial,Novo,6,2,1,0,0,0,0,0,164,0
+L0015,G081,2025-07-16,Metalurgia,22.5,2768,0,12,Coordenador de Custos,Evento Setorial,Proposta,5,2,1,0,0,0,0,0,44,0
+L0016,G016,2024-11-20,Construção Civil,22.8,567,1,25,Gerente Comercial,Indicação de Cliente,Novo,3,1,1,0,1,0,0,0,224,0
+L0017,G032,2025-02-17,Alimentos & Bebidas,12.2,3672,0,15,Gerente Financeiro,Indicação de Cliente,Novo,4,3,1,1,0,0,0,0,2,1
+L0018,G077,2025-09-18,Bens de Consumo,40.1,2885,1,22,Gerente Comercial,Indicação de Cliente,Qualificado Marketing,7,6,1,1,1,0,1,0,139,1
+L0019,G020,2025-07-24,Metalurgia,113.2,3278,0,25,Analista de Precificação,Inbound (Site),Qualificado Marketing,6,2,2,1,0,1,0,1,153,0
+L0020,G002,2025-02-21,Máquinas & Equipamentos,27.7,2614,0,22,Gerente Comercial,Conteúdo Técnico,Negociação,5,1,1,2,0,0,1,0,191,0
+L0021,G027,2025-03-26,Bens de Consumo,52.1,3690,0,8,Coordenador de Custos,Inbound (Site),Qualificado Vendas,6,1,0,1,0,0,0,1,75,1
+L0022,G071,2024-12-18,Construção Civil,30.8,1059,0,22,Analista de Precificação,Prospecção Ativa,Proposta,0,0,0,2,0,0,1,1,194,1
+L0023,G051,2025-04-03,Alimentos & Bebidas,38.7,1972,0,15,Coordenador de Custos,Conteúdo Técnico,Novo,2,2,0,1,0,0,0,0,87,0
+L0024,G045,2025-08-18,Alimentos & Bebidas,49.0,3168,1,8,Gerente Financeiro,Evento Setorial,Novo,2,2,1,0,0,0,0,0,95,0
+L0025,G071,2025-06-08,Construção Civil,9.6,3248,1,12,Gerente Comercial,Inbound (Site),Novo,4,2,1,0,0,0,1,0,32,1
+L0026,G019,2025-04-11,Químicos & Plásticos,18.2,679,1,25,Gerente Comercial,Conteúdo Técnico,Qualificado Marketing,4,4,1,2,1,1,0,0,211,0
+L0027,G035,2024-11-26,Máquinas & Equipamentos,27.5,3949,0,12,Gerente Financeiro,Inbound (Site),Qualificado Marketing,3,3,3,0,0,0,0,0,45,0
+L0028,G054,2025-03-21,Metalurgia,20.0,3869,0,15,Diretor de Operações,Evento Setorial,Novo,3,1,1,0,0,1,0,0,125,1
+L0029,G045,2025-05-21,Bens de Consumo,19.0,625,0,25,Coordenador de Custos,Evento Setorial,Qualificado Marketing,0,0,0,0,1,0,0,0,27,1
+L0030,G072,2025-07-06,Energia & Utilities,34.1,4255,1,25,Gerente Comercial,Prospecção Ativa,Qualificado Vendas,2,1,1,1,0,0,0,0,116,0
+L0031,G052,2025-05-25,Bens de Consumo,15.8,1074,1,18,Gerente Comercial,Indicação de Cliente,Qualificado Marketing,3,3,0,0,0,0,1,0,70,0
+L0032,G057,2025-08-07,Químicos & Plásticos,43.4,4479,1,12,Coordenador de Custos,Conteúdo Técnico,Proposta,1,1,1,1,0,0,0,0,220,0
+L0033,G060,2025-02-04,Metalurgia,35.0,2517,1,12,Gerente Comercial,Indicação de Cliente,Qualificado Vendas,3,3,1,1,0,0,0,0,167,1
+L0034,G082,2024-12-29,Energia & Utilities,14.5,117,1,15,Gerente Financeiro,Indicação de Cliente,Proposta,3,1,0,1,0,0,1,0,93,0
+L0035,G034,2025-04-26,Máquinas & Equipamentos,29.8,4584,0,12,Coordenador de Custos,Conteúdo Técnico,Qualificado Vendas,1,1,0,0,0,0,0,0,124,0
+L0036,G058,2025-09-08,Alimentos & Bebidas,69.3,3599,0,25,Gerente Comercial,Prospecção Ativa,Novo,4,1,1,1,0,0,0,0,234,0
+L0037,G063,2025-05-02,Energia & Utilities,25.0,2440,1,8,Diretor de Operações,Indicação de Cliente,Qualificado Marketing,2,1,0,0,0,0,0,0,5,1
+L0038,G014,2025-04-09,Químicos & Plásticos,39.7,2854,0,18,Gerente Comercial,Evento Setorial,Novo,0,0,0,1,0,0,1,1,32,1
+L0039,G031,2025-10-31,Máquinas & Equipamentos,23.5,2707,1,20,Diretor de Operações,Prospecção Ativa,Qualificado Marketing,2,2,2,1,1,0,0,0,31,1
+L0040,G000,2025-10-19,Bens de Consumo,14.3,1871,0,20,Gerente Financeiro,Prospecção Ativa,Proposta,4,2,1,0,0,1,0,0,36,0
+L0041,G028,2025-08-16,Bens de Consumo,50.2,1352,0,20,Analista de Precificação,Indicação de Cliente,Novo,4,0,0,0,0,0,0,0,25,1
+L0042,G029,2024-12-29,Energia & Utilities,36.5,3506,0,25,Coordenador de Custos,Conteúdo Técnico,Novo,3,3,2,0,0,0,1,0,188,1
+L0043,G051,2025-05-16,Construção Civil,46.0,367,0,22,Gerente Comercial,Indicação de Cliente,Novo,6,3,1,2,0,1,1,1,202,1
+L0044,G082,2025-08-10,Energia & Utilities,8.5,2500,0,22,Diretor de Operações,Evento Setorial,Proposta,2,1,1,0,0,0,0,0,158,1
+L0045,G052,2024-12-10,Bens de Consumo,41.2,1630,1,22,Coordenador de Custos,Inbound (Site),Qualificado Vendas,6,2,1,0,0,0,0,1,38,0
+L0046,G030,2025-02-11,Máquinas & Equipamentos,19.5,1574,0,22,Diretor Financeiro (CFO),Prospecção Ativa,Novo,2,2,2,1,1,0,0,0,93,0
+L0047,G044,2025-01-10,Químicos & Plásticos,10.5,3547,1,12,Diretor Financeiro (CFO),Conteúdo Técnico,Qualificado Vendas,6,6,1,1,0,0,0,0,217,0
+L0048,G014,2025-05-27,Alimentos & Bebidas,23.5,823,0,8,Gerente Financeiro,Inbound (Site),Novo,2,2,2,0,0,0,0,0,72,0
+L0049,G093,2025-06-19,Químicos & Plásticos,33.0,3357,0,22,Diretor de Operações,Indicação de Cliente,Novo,4,1,1,0,1,0,0,0,5,1
+L0050,G034,2025-09-04,Químicos & Plásticos,16.7,3730,0,25,Diretor de Operações,Conteúdo Técnico,Novo,6,2,0,0,1,1,0,0,80,0
+L0051,G062,2025-03-07,Metalurgia,37.6,1985,1,22,Analista de Precificação,Conteúdo Técnico,Proposta,2,2,0,0,0,1,1,0,140,1
+L0052,G004,2025-04-13,Energia & Utilities,12.9,2913,0,18,Gerente Financeiro,Indicação de Cliente,Proposta,4,4,4,1,0,0,0,1,126,1
+L0053,G037,2025-08-10,Metalurgia,30.3,455,1,25,Diretor Financeiro (CFO),Inbound (Site),Qualificado Vendas,3,2,1,1,0,0,0,0,93,0
+L0054,G077,2025-01-27,Alimentos & Bebidas,29.0,4338,0,15,Coordenador de Custos,Conteúdo Técnico,Qualificado Vendas,5,3,0,1,1,0,0,0,78,1
+L0055,G005,2025-06-22,Alimentos & Bebidas,11.6,4195,1,8,Gerente Comercial,Evento Setorial,Qualificado Marketing,2,2,0,0,1,0,0,0,63,1
+L0056,G020,2025-03-15,Metalurgia,16.1,988,1,20,Analista de Precificação,Evento Setorial,Proposta,4,0,0,0,0,0,0,0,48,1
+L0057,G038,2025-03-16,Químicos & Plásticos,17.2,4262,0,15,Diretor de Operações,Prospecção Ativa,Qualificado Marketing,2,2,1,1,0,0,0,0,26,0
+L0058,G032,2025-01-16,Metalurgia,17.4,1315,0,8,Gerente Comercial,Conteúdo Técnico,Qualificado Marketing,1,1,0,1,0,0,0,1,64,1
+L0059,G059,2025-03-14,Químicos & Plásticos,18.8,4374,0,18,Diretor de Operações,Prospecção Ativa,Novo,5,3,1,1,0,0,0,0,218,0
+L0060,G077,2024-12-12,Construção Civil,25.5,176,1,22,Diretor de Operações,Prospecção Ativa,Negociação,5,5,2,0,1,0,0,1,147,0
+L0061,G082,2024-12-08,Metalurgia,34.1,3856,0,22,Diretor Financeiro (CFO),Prospecção Ativa,Qualificado Vendas,5,1,1,0,0,0,0,0,186,0
+L0062,G057,2025-02-27,Energia & Utilities,17.6,1853,0,20,Analista de Precificação,Evento Setorial,Qualificado Vendas,6,4,2,0,0,0,0,0,30,1
+L0063,G048,2025-08-17,Bens de Consumo,14.7,3489,0,20,Diretor de Operações,Indicação de Cliente,Novo,6,2,1,0,0,0,0,0,163,0
+L0064,G003,2025-02-04,Máquinas & Equipamentos,45.6,3527,0,15,Analista de Precificação,Inbound (Site),Qualificado Marketing,5,3,1,0,1,0,1,0,182,1
+L0065,G043,2025-06-27,Alimentos & Bebidas,13.5,4413,0,8,Gerente Comercial,Conteúdo Técnico,Proposta,2,2,1,1,1,0,0,1,104,1
+L0066,G035,2025-05-20,Máquinas & Equipamentos,19.3,1801,0,12,Gerente Comercial,Inbound (Site),Novo,3,1,1,0,0,1,0,0,1,1
+L0067,G093,2025-04-21,Máquinas & Equipamentos,34.6,3430,0,18,Gerente Financeiro,Conteúdo Técnico,Proposta,1,1,1,0,0,0,0,1,99,1
+L0068,G079,2025-04-30,Químicos & Plásticos,9.5,1540,0,20,Gerente Financeiro,Prospecção Ativa,Proposta,6,1,0,3,0,0,0,0,191,1
+L0069,G046,2024-12-29,Bens de Consumo,20.3,4379,0,20,Gerente Financeiro,Evento Setorial,Novo,4,4,1,0,0,0,0,1,151,0
+L0070,G081,2025-02-20,Químicos & Plásticos,15.3,996,0,25,Coordenador de Custos,Conteúdo Técnico,Qualificado Marketing,2,2,2,1,0,0,1,0,211,1
+L0071,G093,2025-07-19,Bens de Consumo,26.9,4034,0,22,Coordenador de Custos,Indicação de Cliente,Proposta,2,2,1,0,0,0,0,0,2,1
+L0072,G087,2025-03-26,Bens de Consumo,18.4,2375,1,12,Diretor de Operações,Prospecção Ativa,Qualificado Vendas,3,2,2,1,0,0,1,0,90,1
+L0073,G086,2025-09-10,Alimentos & Bebidas,11.6,879,0,22,Gerente Comercial,Indicação de Cliente,Qualificado Vendas,1,1,1,1,1,0,0,1,230,0
+L0074,G082,2025-06-13,Bens de Consumo,28.7,3565,1,18,Analista de Precificação,Inbound (Site),Novo,4,1,0,0,0,0,0,0,42,0
+L0075,G057,2025-11-10,Metalurgia,21.0,289,1,15,Analista de Precificação,Inbound (Site),Qualificado Vendas,2,2,0,2,0,0,0,0,47,0
+L0076,G064,2025-06-27,Construção Civil,14.4,2268,1,15,Coordenador de Custos,Evento Setorial,Novo,2,1,1,2,0,0,0,0,127,0
+L0077,G004,2025-02-12,Máquinas & Equipamentos,24.3,4380,1,15,Coordenador de Custos,Conteúdo Técnico,Negociação,4,3,0,0,0,0,0,0,232,0
+L0078,G025,2025-11-05,Energia & Utilities,71.3,2451,0,15,Gerente Financeiro,Conteúdo Técnico,Negociação,4,3,0,3,0,0,0,0,172,1
+L0079,G041,2025-08-02,Metalurgia,24.4,264,1,18,Gerente Financeiro,Evento Setorial,Qualificado Vendas,1,1,1,1,1,0,1,0,27,0
+L0080,G058,2025-07-21,Alimentos & Bebidas,20.0,3112,1,20,Gerente Comercial,Conteúdo Técnico,Qualificado Vendas,3,3,1,0,1,0,0,0,35,0
+L0081,G012,2025-04-09,Metalurgia,17.8,2684,1,12,Coordenador de Custos,Inbound (Site),Proposta,3,3,1,3,0,0,0,0,60,0
+L0082,G079,2025-05-29,Máquinas & Equipamentos,10.0,632,0,12,Diretor Financeiro (CFO),Evento Setorial,Novo,5,3,1,0,0,0,0,0,124,0
+L0083,G061,2025-03-29,Químicos & Plásticos,50.5,2036,0,22,Coordenador de Custos,Conteúdo Técnico,Novo,7,4,1,0,1,0,0,0,48,1
+L0084,G013,2025-02-21,Químicos & Plásticos,34.4,4994,0,22,Analista de Precificação,Evento Setorial,Novo,5,3,1,1,0,1,0,0,138,1
+L0085,G078,2025-01-04,Energia & Utilities,51.2,1864,0,15,Diretor de Operações,Inbound (Site),Novo,4,2,1,1,0,0,0,0,77,1
+L0086,G038,2025-08-15,Bens de Consumo,11.1,2751,0,20,Diretor de Operações,Prospecção Ativa,Qualificado Vendas,2,2,2,0,0,0,1,0,110,1
+L0087,G009,2025-09-27,Metalurgia,39.3,580,0,25,Gerente Financeiro,Prospecção Ativa,Proposta,4,3,1,1,1,0,0,0,171,0
+L0088,G061,2025-08-24,Bens de Consumo,39.6,2183,1,22,Gerente Comercial,Conteúdo Técnico,Proposta,3,3,2,0,0,1,1,0,69,0
+L0089,G085,2025-06-25,Máquinas & Equipamentos,52.0,3048,0,20,Diretor de Operações,Evento Setorial,Proposta,7,4,1,0,0,1,0,0,155,1
+L0090,G009,2025-06-01,Bens de Consumo,5.1,404,1,22,Diretor Financeiro (CFO),Indicação de Cliente,Novo,4,2,1,2,0,1,0,1,215,1
+L0091,G012,2025-07-17,Bens de Consumo,35.8,4152,0,22,Analista de Precificação,Conteúdo Técnico,Novo,3,3,1,0,0,0,1,0,212,0
+L0092,G022,2025-06-08,Bens de Consumo,21.0,4996,0,8,Coordenador de Custos,Prospecção Ativa,Novo,3,3,1,0,0,0,0,0,45,1
+L0093,G039,2025-03-03,Máquinas & Equipamentos,35.7,3134,1,22,Diretor Financeiro (CFO),Prospecção Ativa,Negociação,4,3,1,1,0,0,0,0,105,0
+L0094,G093,2025-02-21,Metalurgia,25.1,2374,1,25,Gerente Financeiro,Inbound (Site),Qualificado Vendas,1,1,0,0,0,1,0,0,155,0
+L0095,G093,2025-10-15,Construção Civil,14.2,3943,1,25,Gerente Financeiro,Conteúdo Técnico,Qualificado Vendas,2,2,1,0,1,0,0,0,22,1
+L0096,G071,2025-01-02,Construção Civil,21.2,79,0,8,Diretor Financeiro (CFO),Conteúdo Técnico,Qualificado Marketing,1,1,1,1,0,1,0,0,200,1
+L0097,G023,2025-07-24,Alimentos & Bebidas,44.1,3225,0,8,Gerente Comercial,Inbound (Site),Proposta,4,1,1,2,1,0,1,0,29,1
+L0098,G031,2025-05-25,Máquinas & Equipamentos,11.3,2173,1,8,Analista de Precificação,Conteúdo Técnico,Qualificado Vendas,3,2,0,0,0,0,0,0,90,0
+L0099,G066,2025-10-16,Energia & Utilities,23.7,3963,1,18,Analista de Precificação,Inbound (Site),Qualificado Marketing,3,3,3,1,0,0,1,1,17,0
+L0100,G018,2025-09-09,Energia & Utilities,35.0,2481,1,8,Gerente Financeiro,Inbound (Site),Qualificado Marketing,6,5,0,1,1,0,0,0,215,1
+L0101,G017,2025-05-28,Máquinas & Equipamentos,32.1,447,0,20,Gerente Financeiro,Evento Setorial,Novo,1,1,1,1,0,0,0,0,203,0
+L0102,G069,2025-08-19,Metalurgia,8.4,1529,0,20,Gerente Comercial,Inbound (Site),Qualificado Marketing,3,3,0,1,0,0,1,1,222,0
+L0103,G073,2025-03-18,Químicos & Plásticos,21.4,1212,0,15,Diretor Financeiro (CFO),Evento Setorial,Qualificado Vendas,3,3,1,0,0,0,0,1,96,1
+L0104,G002,2025-10-04,Químicos & Plásticos,38.7,3968,0,25,Coordenador de Custos,Evento Setorial,Qualificado Vendas,4,0,0,1,1,0,0,0,129,0
+L0105,G034,2025-10-03,Energia & Utilities,26.9,1842,0,20,Coordenador de Custos,Prospecção Ativa,Negociação,2,2,0,0,0,0,1,0,209,0
+L0106,G070,2024-12-23,Bens de Consumo,19.3,4987,0,8,Gerente Comercial,Indicação de Cliente,Qualificado Vendas,5,1,0,0,1,0,0,1,120,0
+L0107,G045,2025-01-05,Metalurgia,7.6,4300,1,25,Coordenador de Custos,Evento Setorial,Qualificado Marketing,4,3,0,0,0,0,1,0,200,1
+L0108,G018,2025-03-18,Alimentos & Bebidas,17.3,4723,0,15,Gerente Financeiro,Inbound (Site),Novo,2,2,1,0,0,1,1,0,209,1
+L0109,G076,2025-07-09,Metalurgia,14.7,1460,1,12,Coordenador de Custos,Indicação de Cliente,Proposta,2,2,0,1,0,0,1,0,249,0
+L0110,G079,2024-11-21,Metalurgia,32.1,2622,1,18,Diretor de Operações,Prospecção Ativa,Qualificado Vendas,2,2,1,2,0,0,0,0,228,0
+L0111,G061,2025-10-17,Químicos & Plásticos,16.4,685,0,22,Coordenador de Custos,Indicação de Cliente,Novo,2,2,1,1,1,1,0,0,55,0
+L0112,G030,2025-02-03,Metalurgia,14.4,3770,0,8,Diretor de Operações,Inbound (Site),Novo,4,1,0,0,0,0,0,0,81,1
+L0113,G018,2025-08-14,Energia & Utilities,19.7,2100,0,15,Gerente Financeiro,Indicação de Cliente,Qualificado Marketing,8,8,1,2,0,0,0,0,97,0
+L0114,G019,2025-02-06,Energia & Utilities,46.4,171,0,22,Gerente Financeiro,Prospecção Ativa,Qualificado Vendas,1,1,1,1,0,0,0,0,10,0
+L0115,G089,2025-10-02,Bens de Consumo,21.6,3238,0,22,Analista de Precificação,Evento Setorial,Novo,5,2,0,2,0,0,1,1,15,1
+L0116,G025,2025-06-15,Bens de Consumo,18.6,3896,1,8,Diretor de Operações,Inbound (Site),Novo,3,3,2,3,0,0,0,0,115,1
+L0117,G025,2025-01-31,Energia & Utilities,26.8,4833,0,12,Diretor Financeiro (CFO),Conteúdo Técnico,Novo,2,2,2,1,0,0,0,0,198,0
+L0118,G044,2025-06-03,Máquinas & Equipamentos,17.1,4322,0,20,Diretor Financeiro (CFO),Evento Setorial,Qualificado Marketing,3,2,1,1,0,1,0,0,146,1
+L0119,G057,2025-03-04,Energia & Utilities,35.3,3732,0,20,Coordenador de Custos,Evento Setorial,Novo,2,2,2,1,1,0,1,0,219,0
+L0120,G019,2025-04-11,Bens de Consumo,37.4,413,0,25,Gerente Financeiro,Evento Setorial,Novo,8,2,2,1,0,0,0,1,158,0
+L0121,G050,2025-02-21,Alimentos & Bebidas,27.9,4559,1,18,Gerente Financeiro,Evento Setorial,Novo,5,3,2,0,0,0,0,1,104,0
+L0122,G017,2025-08-16,Metalurgia,31.7,4192,0,25,Gerente Comercial,Indicação de Cliente,Novo,3,1,1,0,1,0,0,0,201,0
+L0123,G030,2025-10-06,Máquinas & Equipamentos,25.4,2651,0,8,Diretor de Operações,Prospecção Ativa,Negociação,4,4,4,1,0,0,0,0,175,1
+L0124,G079,2025-03-10,Químicos & Plásticos,32.7,140,1,18,Diretor Financeiro (CFO),Evento Setorial,Novo,5,5,0,0,1,0,0,0,35,0
+L0125,G026,2025-03-30,Químicos & Plásticos,7.3,2539,0,25,Diretor Financeiro (CFO),Indicação de Cliente,Proposta,5,0,0,0,1,1,0,0,181,0
+L0126,G055,2025-03-03,Metalurgia,24.1,2189,1,18,Diretor Financeiro (CFO),Inbound (Site),Novo,5,5,1,1,0,0,0,0,19,1
+L0127,G042,2025-02-19,Bens de Consumo,29.4,113,0,18,Gerente Comercial,Evento Setorial,Qualificado Marketing,2,1,1,1,0,1,0,0,43,0
+L0128,G083,2025-06-06,Metalurgia,27.3,762,1,12,Gerente Comercial,Indicação de Cliente,Proposta,3,3,1,1,0,1,0,0,231,1
+L0129,G032,2025-04-22,Construção Civil,16.0,2977,0,22,Analista de Precificação,Conteúdo Técnico,Novo,3,3,0,0,0,0,0,0,206,0
+L0130,G085,2025-05-07,Químicos & Plásticos,29.7,4377,1,22,Analista de Precificação,Indicação de Cliente,Negociação,1,1,1,0,0,0,0,0,116,0
+L0131,G004,2025-08-13,Energia & Utilities,29.8,4583,1,18,Gerente Financeiro,Conteúdo Técnico,Proposta,2,2,0,0,1,0,1,0,194,1
+L0132,G083,2024-11-16,Construção Civil,12.5,4820,1,20,Diretor Financeiro (CFO),Prospecção Ativa,Negociação,2,1,0,0,0,0,0,0,159,1
+L0133,G088,2025-09-17,Alimentos & Bebidas,24.3,3375,0,20,Diretor Financeiro (CFO),Evento Setorial,Novo,5,4,0,0,0,0,0,0,179,0
+L0134,G073,2025-04-04,Máquinas & Equipamentos,25.3,4349,1,20,Analista de Precificação,Evento Setorial,Qualificado Vendas,2,0,0,1,0,0,0,0,196,1
+L0135,G075,2025-01-31,Energia & Utilities,16.3,2449,0,15,Analista de Precificação,Inbound (Site),Qualificado Marketing,4,4,0,1,0,0,1,0,64,0
+L0136,G075,2025-04-06,Construção Civil,31.9,1346,1,22,Coordenador de Custos,Conteúdo Técnico,Negociação,3,3,0,2,0,0,1,1,103,0
+L0137,G056,2025-06-22,Máquinas & Equipamentos,20.4,3200,1,8,Analista de Precificação,Conteúdo Técnico,Proposta,7,2,2,2,1,0,0,0,175,0
+L0138,G069,2025-04-14,Químicos & Plásticos,17.5,2443,0,25,Gerente Financeiro,Conteúdo Técnico,Negociação,4,4,4,1,0,1,0,0,36,0
+L0139,G009,2025-01-19,Alimentos & Bebidas,11.1,676,1,25,Analista de Precificação,Evento Setorial,Qualificado Marketing,4,4,3,1,0,0,1,0,88,1
+L0140,G065,2025-03-07,Energia & Utilities,45.7,3511,0,22,Gerente Financeiro,Evento Setorial,Novo,5,2,0,0,1,0,0,0,137,0
+L0141,G052,2025-04-10,Construção Civil,54.6,3046,1,15,Gerente Comercial,Prospecção Ativa,Proposta,2,2,2,1,0,0,0,0,94,0
+L0142,G005,2024-12-18,Construção Civil,23.0,2500,1,20,Coordenador de Custos,Conteúdo Técnico,Negociação,3,2,0,1,0,1,0,0,188,0
+L0143,G016,2025-08-11,Alimentos & Bebidas,47.8,83,0,25,Diretor de Operações,Conteúdo Técnico,Negociação,4,4,1,0,0,0,0,0,26,0
+L0144,G003,2025-10-25,Máquinas & Equipamentos,45.4,4976,0,12,Diretor de Operações,Indicação de Cliente,Negociação,8,2,0,1,0,0,0,0,104,1
+L0145,G041,2025-01-29,Energia & Utilities,29.7,1021,0,18,Analista de Precificação,Prospecção Ativa,Qualificado Vendas,3,3,0,0,1,0,1,0,199,0
+L0146,G009,2025-03-20,Químicos & Plásticos,20.1,938,1,18,Diretor Financeiro (CFO),Indicação de Cliente,Novo,5,2,0,1,1,0,1,0,116,1
+L0147,G076,2025-03-05,Construção Civil,15.6,2533,0,25,Gerente Comercial,Conteúdo Técnico,Negociação,3,3,0,2,0,0,1,0,20,1
+L0148,G080,2025-08-30,Construção Civil,39.4,169,0,25,Analista de Precificação,Evento Setorial,Qualificado Vendas,4,4,0,0,0,0,0,0,152,0
+L0149,G071,2025-06-12,Alimentos & Bebidas,29.5,1121,0,20,Analista de Precificação,Indicação de Cliente,Negociação,5,2,1,0,0,0,0,0,176,0
+L0150,G031,2025-08-16,Metalurgia,10.0,3089,1,22,Diretor de Operações,Evento Setorial,Qualificado Marketing,4,1,1,1,0,0,1,0,226,1
+L0151,G085,2025-06-18,Químicos & Plásticos,6.4,1255,0,8,Gerente Financeiro,Conteúdo Técnico,Novo,3,2,0,1,0,0,0,0,45,1
+L0152,G023,2025-05-18,Bens de Consumo,16.0,2962,0,22,Diretor Financeiro (CFO),Indicação de Cliente,Proposta,0,0,0,0,0,0,1,0,212,0
+L0153,G074,2025-01-13,Construção Civil,31.1,773,1,15,Diretor de Operações,Prospecção Ativa,Qualificado Marketing,4,2,2,0,0,1,0,0,226,0
+L0154,G065,2025-01-29,Químicos & Plásticos,15.4,2568,0,25,Coordenador de Custos,Conteúdo Técnico,Novo,1,1,1,1,0,1,0,0,134,0
+L0155,G048,2025-05-16,Construção Civil,30.0,2023,0,22,Diretor de Operações,Indicação de Cliente,Qualificado Marketing,7,2,1,0,0,1,0,0,25,1
+L0156,G039,2025-03-03,Construção Civil,31.2,1186,0,18,Diretor de Operações,Prospecção Ativa,Qualificado Marketing,3,3,2,0,0,0,0,0,167,0
+L0157,G065,2025-08-24,Máquinas & Equipamentos,29.6,1771,0,8,Gerente Comercial,Indicação de Cliente,Qualificado Marketing,1,1,1,1,1,0,0,0,142,1
+L0158,G083,2025-06-23,Alimentos & Bebidas,17.5,788,0,15,Gerente Comercial,Indicação de Cliente,Qualificado Marketing,3,2,1,0,0,0,0,0,35,0
+L0159,G054,2025-11-02,Máquinas & Equipamentos,53.5,3895,0,20,Gerente Financeiro,Prospecção Ativa,Qualificado Marketing,4,3,1,1,0,1,0,0,184,0
+L0160,G044,2025-03-27,Químicos & Plásticos,14.3,3724,0,25,Gerente Comercial,Inbound (Site),Novo,1,1,1,1,0,0,0,0,207,1
+L0161,G078,2025-03-03,Alimentos & Bebidas,50.7,1208,1,20,Gerente Financeiro,Evento Setorial,Negociação,4,2,0,0,0,0,0,0,169,1
+L0162,G013,2024-12-23,Bens de Consumo,54.4,1255,0,20,Diretor de Operações,Inbound (Site),Novo,7,1,1,0,0,0,0,0,170,1
+L0163,G049,2025-04-12,Construção Civil,47.7,297,0,20,Gerente Financeiro,Evento Setorial,Qualificado Vendas,1,1,0,0,1,0,0,0,116,0
+L0164,G051,2025-02-14,Alimentos & Bebidas,12.7,3013,0,20,Analista de Precificação,Inbound (Site),Qualificado Vendas,6,3,0,1,0,0,0,0,130,1
+L0165,G034,2025-03-25,Construção Civil,25.0,3643,1,20,Diretor Financeiro (CFO),Prospecção Ativa,Proposta,2,2,2,0,0,0,1,0,195,1
+L0166,G052,2025-06-03,Alimentos & Bebidas,26.6,3565,0,15,Gerente Comercial,Evento Setorial,Novo,2,2,2,0,0,0,1,0,199,1
+L0167,G092,2025-01-10,Alimentos & Bebidas,51.6,1955,0,12,Diretor Financeiro (CFO),Inbound (Site),Qualificado Vendas,6,3,1,1,0,0,1,0,92,0
+L0168,G076,2025-03-21,Químicos & Plásticos,82.3,4100,1,25,Gerente Comercial,Prospecção Ativa,Qualificado Marketing,2,2,0,0,1,0,1,0,56,1
+L0169,G039,2025-10-17,Químicos & Plásticos,23.9,2604,0,18,Gerente Financeiro,Prospecção Ativa,Negociação,6,2,2,2,0,0,0,0,56,1
+L0170,G016,2024-12-23,Metalurgia,39.8,1932,0,8,Gerente Comercial,Evento Setorial,Negociação,1,1,1,3,0,0,0,1,102,1
+L0171,G026,2025-01-16,Bens de Consumo,35.5,3894,0,18,Coordenador de Custos,Inbound (Site),Negociação,5,0,0,0,0,0,1,0,45,0
+L0172,G008,2025-04-04,Alimentos & Bebidas,14.1,4044,0,12,Diretor de Operações,Indicação de Cliente,Qualificado Marketing,4,3,0,1,0,0,0,0,126,1
+L0173,G031,2025-07-12,Energia & Utilities,25.9,2650,0,15,Gerente Comercial,Inbound (Site),Qualificado Vendas,6,1,0,0,0,0,0,0,242,0
+L0174,G036,2025-01-03,Construção Civil,20.4,4318,0,20,Diretor de Operações,Inbound (Site),Qualificado Vendas,4,4,1,0,0,0,0,0,99,1
+L0175,G042,2025-06-29,Construção Civil,27.5,4075,0,25,Diretor de Operações,Indicação de Cliente,Qualificado Marketing,4,4,0,0,0,0,0,1,212,0
+L0176,G024,2025-03-21,Metalurgia,7.5,4936,0,22,Diretor de Operações,Inbound (Site),Qualificado Marketing,6,1,1,2,0,0,0,0,159,1
+L0177,G044,2025-11-06,Metalurgia,18.9,3049,1,25,Gerente Comercial,Inbound (Site),Qualificado Marketing,4,4,1,1,0,0,1,0,181,1
+L0178,G065,2025-09-14,Alimentos & Bebidas,15.5,3942,1,20,Analista de Precificação,Conteúdo Técnico,Proposta,4,3,0,1,1,0,0,0,50,0
+L0179,G014,2025-06-17,Máquinas & Equipamentos,22.6,1748,0,8,Gerente Comercial,Indicação de Cliente,Qualificado Vendas,4,1,1,1,0,1,0,0,247,0
+L0180,G049,2025-04-02,Máquinas & Equipamentos,22.9,982,0,18,Gerente Financeiro,Evento Setorial,Novo,4,2,2,0,1,1,0,0,41,1
+L0181,G093,2025-02-22,Metalurgia,24.1,1937,0,25,Diretor Financeiro (CFO),Evento Setorial,Qualificado Marketing,3,3,1,0,0,1,1,0,137,0
+L0182,G023,2025-03-15,Alimentos & Bebidas,24.1,4029,1,15,Gerente Comercial,Evento Setorial,Novo,4,4,0,2,0,0,0,0,168,0
+L0183,G019,2025-02-13,Químicos & Plásticos,16.0,2875,1,25,Gerente Financeiro,Inbound (Site),Novo,5,4,2,1,1,0,1,0,154,0
+L0184,G041,2025-08-10,Máquinas & Equipamentos,20.1,3442,0,15,Diretor Financeiro (CFO),Conteúdo Técnico,Negociação,3,3,1,1,1,0,0,1,8,1
+L0185,G010,2025-07-25,Energia & Utilities,14.1,4999,0,25,Coordenador de Custos,Prospecção Ativa,Qualificado Marketing,3,3,1,0,1,0,0,0,10,1
+L0186,G070,2025-08-24,Máquinas & Equipamentos,20.2,2548,0,22,Diretor Financeiro (CFO),Conteúdo Técnico,Qualificado Marketing,3,3,0,1,0,0,1,1,234,1
+L0187,G041,2025-05-28,Energia & Utilities,62.7,2945,0,18,Analista de Precificação,Prospecção Ativa,Novo,3,3,0,1,1,0,0,1,161,1
+L0188,G039,2025-08-20,Bens de Consumo,45.9,2686,1,15,Gerente Comercial,Inbound (Site),Proposta,3,3,0,1,1,0,0,1,133,1
+L0189,G086,2025-09-28,Metalurgia,18.2,2915,0,25,Gerente Comercial,Evento Setorial,Novo,3,3,0,0,0,1,1,0,45,0
+L0190,G071,2025-10-05,Alimentos & Bebidas,16.0,832,0,12,Analista de Precificação,Prospecção Ativa,Qualificado Marketing,6,2,0,0,0,0,1,0,200,0
+L0191,G034,2025-05-10,Alimentos & Bebidas,29.4,4860,0,20,Diretor de Operações,Evento Setorial,Qualificado Vendas,7,4,0,0,0,0,1,0,160,1
+L0192,G003,2025-02-08,Construção Civil,12.3,4455,0,22,Coordenador de Custos,Conteúdo Técnico,Qualificado Marketing,2,2,0,1,1,0,0,0,78,0
+L0193,G060,2025-07-12,Alimentos & Bebidas,26.9,250,1,20,Coordenador de Custos,Evento Setorial,Novo,8,2,0,1,0,1,0,0,94,1
+L0194,G021,2025-02-28,Metalurgia,30.1,3043,1,20,Gerente Comercial,Conteúdo Técnico,Novo,5,3,3,0,0,1,0,0,127,1
+L0195,G090,2025-09-21,Alimentos & Bebidas,34.0,3612,0,8,Coordenador de Custos,Inbound (Site),Qualificado Vendas,2,2,0,0,0,0,0,0,165,0
+L0196,G086,2025-04-27,Energia & Utilities,27.9,4213,0,15,Analista de Precificação,Prospecção Ativa,Qualificado Vendas,4,4,2,0,0,0,1,0,212,0
+L0197,G023,2025-04-23,Metalurgia,15.0,2779,0,18,Diretor Financeiro (CFO),Inbound (Site),Proposta,3,3,1,0,0,0,1,0,89,0
+L0198,G058,2025-07-11,Alimentos & Bebidas,48.4,3689,0,8,Gerente Comercial,Inbound (Site),Qualificado Marketing,3,1,0,1,0,0,0,0,105,0
+L0199,G056,2025-08-31,Construção Civil,23.1,2074,0,8,Analista de Precificação,Inbound (Site),Novo,4,2,0,1,0,0,1,0,126,1
+L0200,G037,2025-01-18,Alimentos & Bebidas,53.0,1230,0,18,Analista de Precificação,Inbound (Site),Proposta,5,2,0,2,0,1,0,0,56,1
+L0201,G074,2025-06-15,Metalurgia,18.1,947,0,8,Gerente Comercial,Evento Setorial,Qualificado Vendas,6,1,1,1,1,0,1,0,204,1
+L0202,G063,2025-01-09,Alimentos & Bebidas,53.5,1728,1,22,Gerente Comercial,Indicação de Cliente,Qualificado Vendas,3,0,0,1,0,0,0,0,30,1
+L0203,G005,2025-11-07,Bens de Consumo,24.3,1545,0,12,Gerente Comercial,Indicação de Cliente,Proposta,5,1,1,1,0,0,1,1,7,1
+L0204,G006,2024-12-30,Construção Civil,33.6,4441,1,12,Diretor de Operações,Inbound (Site),Novo,6,2,0,0,0,0,1,0,104,1
+L0205,G030,2025-03-23,Alimentos & Bebidas,36.9,2390,1,12,Diretor Financeiro (CFO),Indicação de Cliente,Qualificado Marketing,5,2,0,0,0,0,0,0,204,1
+L0206,G069,2025-08-12,Metalurgia,40.0,1119,0,25,Analista de Precificação,Prospecção Ativa,Qualificado Marketing,3,3,2,0,0,0,1,0,87,0
+L0207,G053,2025-05-04,Bens de Consumo,42.0,4097,0,12,Coordenador de Custos,Evento Setorial,Qualificado Marketing,2,2,2,0,1,0,1,0,4,1
+L0208,G028,2025-01-17,Bens de Consumo,12.7,2725,1,15,Analista de Precificação,Prospecção Ativa,Qualificado Marketing,10,3,2,1,0,0,0,0,157,1
+L0209,G045,2025-05-09,Bens de Consumo,19.9,1610,0,25,Analista de Precificação,Conteúdo Técnico,Qualificado Marketing,6,3,1,0,0,0,0,0,49,0
+L0210,G044,2025-09-15,Energia & Utilities,36.8,3392,0,25,Coordenador de Custos,Evento Setorial,Proposta,1,1,1,0,1,0,1,1,149,1
+L0211,G059,2025-02-02,Metalurgia,30.4,1900,0,18,Diretor Financeiro (CFO),Prospecção Ativa,Proposta,3,3,0,0,0,1,0,0,43,0
+L0212,G006,2025-08-18,Químicos & Plásticos,16.5,873,0,20,Coordenador de Custos,Inbound (Site),Novo,1,1,0,0,0,0,0,0,158,1
+L0213,G039,2024-11-12,Químicos & Plásticos,36.5,2465,0,18,Diretor Financeiro (CFO),Conteúdo Técnico,Novo,2,2,0,1,1,0,0,0,87,1
+L0214,G037,2025-08-21,Máquinas & Equipamentos,17.7,1176,0,18,Gerente Financeiro,Conteúdo Técnico,Qualificado Marketing,5,3,1,1,1,0,0,0,29,1
+L0215,G092,2025-03-12,Bens de Consumo,24.7,2791,0,22,Diretor Financeiro (CFO),Indicação de Cliente,Novo,7,1,1,0,1,0,0,0,229,1
+L0216,G051,2024-12-16,Energia & Utilities,18.7,4765,0,20,Diretor de Operações,Inbound (Site),Qualificado Vendas,3,3,2,0,0,0,0,0,161,1
+L0217,G006,2025-06-11,Bens de Consumo,25.3,1471,0,20,Gerente Financeiro,Indicação de Cliente,Qualificado Marketing,3,3,2,0,0,1,0,1,114,0
+L0218,G017,2025-11-03,Máquinas & Equipamentos,13.8,3153,0,20,Analista de Precificação,Inbound (Site),Novo,7,2,2,0,0,1,1,0,74,1
+L0219,G015,2025-07-25,Alimentos & Bebidas,24.8,4583,0,15,Diretor de Operações,Evento Setorial,Novo,1,1,1,0,0,0,0,0,187,1
+L0220,G083,2025-07-06,Construção Civil,76.8,2835,0,22,Diretor de Operações,Prospecção Ativa,Qualificado Vendas,5,4,0,0,0,0,1,0,11,1
+L0221,G088,2025-02-18,Energia & Utilities,15.5,4998,1,25,Diretor de Operações,Evento Setorial,Novo,4,2,0,2,0,0,0,0,61,1
+L0222,G052,2025-07-05,Máquinas & Equipamentos,17.3,4275,0,25,Coordenador de Custos,Evento Setorial,Novo,6,1,1,0,0,0,0,0,249,0
+L0223,G006,2025-07-06,Metalurgia,8.6,1397,0,12,Analista de Precificação,Prospecção Ativa,Novo,8,3,3,0,0,0,0,0,75,0
+L0224,G044,2025-10-25,Metalurgia,23.6,1761,0,15,Diretor Financeiro (CFO),Evento Setorial,Qualificado Marketing,7,3,1,1,0,0,1,0,179,0
+L0225,G091,2025-10-28,Metalurgia,38.7,3849,0,12,Gerente Comercial,Inbound (Site),Qualificado Vendas,4,3,2,0,1,0,0,0,102,0
+L0226,G039,2025-03-01,Máquinas & Equipamentos,17.3,457,1,25,Analista de Precificação,Prospecção Ativa,Novo,2,0,0,1,0,0,1,0,40,1
+L0227,G002,2025-06-30,Químicos & Plásticos,15.8,2818,1,22,Diretor de Operações,Inbound (Site),Qualificado Marketing,4,2,1,1,1,0,0,0,54,1
+L0228,G072,2025-04-06,Químicos & Plásticos,22.1,3138,0,18,Diretor de Operações,Prospecção Ativa,Qualificado Vendas,1,1,0,1,0,0,0,0,70,1
+L0229,G024,2024-12-20,Alimentos & Bebidas,43.6,447,1,25,Diretor Financeiro (CFO),Conteúdo Técnico,Novo,6,4,0,0,1,0,0,0,87,0
+L0230,G093,2025-07-28,Máquinas & Equipamentos,27.7,2769,1,20,Diretor de Operações,Inbound (Site),Qualificado Vendas,8,0,0,0,0,0,0,0,87,0
+L0231,G074,2025-02-20,Metalurgia,43.6,3396,0,12,Gerente Comercial,Indicação de Cliente,Negociação,5,2,2,1,0,0,1,0,190,1
+L0232,G079,2024-12-05,Energia & Utilities,13.6,1800,0,20,Coordenador de Custos,Conteúdo Técnico,Novo,3,3,3,2,1,0,0,0,212,0
+L0233,G083,2024-11-27,Máquinas & Equipamentos,26.3,1286,0,20,Coordenador de Custos,Evento Setorial,Qualificado Marketing,2,2,2,0,0,0,1,0,102,0
+L0234,G067,2025-01-26,Bens de Consumo,15.1,2260,0,22,Gerente Comercial,Indicação de Cliente,Proposta,7,1,1,1,1,0,0,0,57,1
+L0235,G049,2024-12-04,Alimentos & Bebidas,21.3,663,1,12,Diretor Financeiro (CFO),Indicação de Cliente,Novo,6,0,0,1,0,0,1,0,237,0
+L0236,G060,2025-07-18,Metalurgia,17.9,793,1,12,Gerente Financeiro,Conteúdo Técnico,Qualificado Marketing,6,3,1,1,0,0,0,0,12,1
+L0237,G042,2025-02-20,Máquinas & Equipamentos,41.5,478,0,12,Coordenador de Custos,Conteúdo Técnico,Qualificado Marketing,5,3,2,0,1,0,0,1,172,0
+L0238,G047,2025-09-28,Bens de Consumo,26.8,4247,1,8,Diretor de Operações,Evento Setorial,Qualificado Marketing,3,3,3,1,0,0,0,0,230,1
+L0239,G032,2025-07-03,Energia & Utilities,16.7,4615,1,15,Gerente Financeiro,Conteúdo Técnico,Negociação,4,3,2,0,0,0,0,0,116,0
+L0240,G062,2025-10-28,Energia & Utilities,12.8,3811,0,20,Gerente Financeiro,Conteúdo Técnico,Novo,7,6,0,1,0,1,0,0,169,1
+L0241,G014,2025-03-09,Alimentos & Bebidas,28.3,2589,1,18,Coordenador de Custos,Inbound (Site),Novo,10,2,1,1,1,0,0,0,201,0
+L0242,G001,2025-05-07,Bens de Consumo,44.3,91,0,18,Coordenador de Custos,Indicação de Cliente,Negociação,6,4,4,0,0,0,0,0,81,1
+L0243,G035,2025-10-31,Construção Civil,56.6,272,1,8,Diretor Financeiro (CFO),Prospecção Ativa,Qualificado Marketing,3,3,1,0,0,0,0,0,115,0
+L0244,G002,2025-07-12,Alimentos & Bebidas,45.5,3380,0,8,Diretor de Operações,Inbound (Site),Negociação,6,3,1,0,0,0,0,0,12,0
+L0245,G079,2025-01-07,Alimentos & Bebidas,20.7,3690,1,22,Gerente Comercial,Prospecção Ativa,Qualificado Marketing,1,1,0,0,0,0,0,1,50,1
+L0246,G003,2025-09-29,Bens de Consumo,19.2,2513,1,12,Diretor Financeiro (CFO),Prospecção Ativa,Proposta,5,3,1,0,0,0,0,0,87,0
+L0247,G013,2024-11-22,Metalurgia,61.3,409,0,22,Analista de Precificação,Prospecção Ativa,Proposta,1,1,0,1,0,1,1,1,7,0
+L0248,G032,2025-03-19,Metalurgia,38.8,3660,0,25,Gerente Financeiro,Indicação de Cliente,Proposta,6,2,2,1,1,0,0,0,72,0
+L0249,G085,2025-07-22,Metalurgia,44.0,2958,0,25,Gerente Financeiro,Prospecção Ativa,Novo,3,0,0,1,0,1,0,0,230,0
+L0250,G064,2024-12-13,Bens de Consumo,11.3,2621,0,18,Gerente Comercial,Conteúdo Técnico,Qualificado Marketing,5,3,1,0,0,0,0,1,163,0
+L0251,G058,2025-03-27,Metalurgia,58.0,1333,0,20,Gerente Comercial,Prospecção Ativa,Novo,2,2,2,0,0,0,0,0,109,0
+L0252,G065,2025-03-05,Máquinas & Equipamentos,28.0,1914,0,20,Gerente Comercial,Conteúdo Técnico,Qualificado Marketing,9,2,2,0,0,0,0,0,233,1
+L0253,G054,2025-01-21,Metalurgia,13.5,203,0,18,Diretor Financeiro (CFO),Conteúdo Técnico,Qualificado Vendas,7,4,0,0,0,1,0,1,161,1
+L0254,G007,2025-05-31,Alimentos & Bebidas,14.5,4472,0,8,Diretor de Operações,Evento Setorial,Negociação,5,2,0,1,1,0,0,1,112,1
+L0255,G069,2025-10-14,Construção Civil,13.1,3041,0,15,Gerente Financeiro,Indicação de Cliente,Qualificado Marketing,6,4,0,2,0,0,0,0,246,0
+L0256,G022,2024-11-28,Bens de Consumo,23.7,2076,1,18,Gerente Financeiro,Prospecção Ativa,Qualificado Vendas,3,0,0,1,0,0,0,0,132,0
+L0257,G029,2025-11-11,Bens de Consumo,42.6,1798,1,18,Gerente Financeiro,Inbound (Site),Qualificado Marketing,5,5,0,0,0,0,0,0,230,0
+L0258,G057,2025-05-25,Máquinas & Equipamentos,39.5,2962,0,20,Coordenador de Custos,Indicação de Cliente,Qualificado Vendas,3,3,0,2,0,0,0,0,94,0
+L0259,G031,2025-10-19,Máquinas & Equipamentos,19.9,3238,0,12,Gerente Financeiro,Conteúdo Técnico,Qualificado Vendas,5,5,2,1,0,0,0,0,74,0
+L0260,G062,2025-03-10,Construção Civil,7.7,67,0,15,Coordenador de Custos,Indicação de Cliente,Novo,4,3,1,1,0,0,1,0,216,0
+L0261,G068,2025-06-14,Energia & Utilities,83.5,2094,1,8,Diretor Financeiro (CFO),Evento Setorial,Novo,7,2,0,0,0,0,1,0,151,0
+L0262,G008,2025-07-21,Químicos & Plásticos,24.5,4292,1,15,Coordenador de Custos,Conteúdo Técnico,Novo,1,1,1,2,0,0,0,0,74,0
+L0263,G087,2025-01-01,Construção Civil,10.2,2893,0,20,Analista de Precificação,Conteúdo Técnico,Qualificado Marketing,5,5,0,0,0,0,0,0,33,1
+L0264,G063,2024-11-29,Alimentos & Bebidas,61.5,277,1,8,Gerente Financeiro,Prospecção Ativa,Qualificado Marketing,4,4,2,0,0,0,1,0,109,0
+L0265,G022,2025-01-18,Metalurgia,26.7,3669,0,22,Coordenador de Custos,Indicação de Cliente,Qualificado Vendas,6,2,2,1,1,0,0,0,47,1
+L0266,G044,2025-05-10,Energia & Utilities,40.9,2770,0,8,Analista de Precificação,Indicação de Cliente,Proposta,5,3,0,3,1,0,1,0,71,1
+L0267,G034,2024-11-27,Bens de Consumo,18.7,746,0,22,Analista de Precificação,Indicação de Cliente,Novo,7,2,1,0,0,0,1,0,188,1
+L0268,G017,2025-11-04,Máquinas & Equipamentos,14.2,603,0,12,Diretor Financeiro (CFO),Indicação de Cliente,Qualificado Marketing,5,3,3,1,0,0,0,0,102,0
+L0269,G073,2025-05-17,Químicos & Plásticos,53.6,3218,1,12,Coordenador de Custos,Prospecção Ativa,Novo,4,4,1,0,0,0,0,0,84,1
+L0270,G046,2025-07-23,Máquinas & Equipamentos,22.6,2500,0,12,Gerente Comercial,Prospecção Ativa,Novo,6,3,0,0,0,1,0,0,150,0
+L0271,G049,2025-05-25,Metalurgia,11.5,3602,0,22,Analista de Precificação,Prospecção Ativa,Novo,4,3,1,2,0,0,1,0,157,0
+L0272,G070,2025-01-03,Energia & Utilities,41.8,1438,0,8,Coordenador de Custos,Conteúdo Técnico,Qualificado Marketing,3,3,0,0,1,0,0,0,184,0
+L0273,G062,2025-03-31,Metalurgia,32.5,941,0,18,Coordenador de Custos,Indicação de Cliente,Novo,1,1,0,3,0,0,0,0,156,1
+L0274,G086,2025-09-02,Alimentos & Bebidas,55.5,4272,0,22,Diretor Financeiro (CFO),Evento Setorial,Novo,7,5,0,0,0,0,0,0,141,1
+L0275,G011,2025-08-23,Metalurgia,23.8,1718,0,15,Coordenador de Custos,Prospecção Ativa,Novo,4,4,1,0,0,0,0,0,90,0
+L0276,G021,2025-08-25,Alimentos & Bebidas,20.8,4877,0,15,Coordenador de Custos,Indicação de Cliente,Qualificado Marketing,3,3,1,1,0,0,0,0,78,1
+L0277,G011,2025-04-09,Metalurgia,21.3,1507,0,20,Coordenador de Custos,Indicação de Cliente,Proposta,5,1,1,0,0,0,0,0,214,0
+L0278,G071,2025-03-14,Químicos & Plásticos,7.6,1844,1,20,Gerente Comercial,Indicação de Cliente,Novo,3,3,1,0,0,0,0,0,9,1
+L0279,G084,2025-03-12,Energia & Utilities,20.1,3682,1,25,Gerente Financeiro,Evento Setorial,Qualificado Marketing,6,1,0,0,1,1,0,0,131,1
+L0280,G035,2025-08-01,Metalurgia,21.2,2291,1,18,Diretor de Operações,Evento Setorial,Proposta,6,2,2,0,1,0,0,0,19,1
+L0281,G084,2025-04-04,Construção Civil,22.0,951,0,22,Gerente Financeiro,Inbound (Site),Qualificado Marketing,3,0,0,1,0,0,0,0,145,0
+L0282,G047,2025-01-21,Construção Civil,35.7,1436,1,22,Analista de Precificação,Evento Setorial,Qualificado Marketing,5,5,1,0,0,0,1,1,118,0
+L0283,G004,2025-09-11,Metalurgia,8.6,1600,0,15,Gerente Financeiro,Evento Setorial,Qualificado Vendas,2,2,2,1,0,0,1,1,179,0
+L0284,G029,2025-02-03,Bens de Consumo,37.9,1349,1,12,Diretor Financeiro (CFO),Evento Setorial,Novo,7,2,0,0,0,0,0,0,231,0
+L0285,G047,2025-08-08,Construção Civil,20.1,1953,0,22,Diretor Financeiro (CFO),Indicação de Cliente,Qualificado Marketing,7,2,1,0,0,0,0,0,180,1
+L0286,G066,2025-06-03,Máquinas & Equipamentos,14.5,765,0,15,Diretor Financeiro (CFO),Indicação de Cliente,Proposta,4,4,1,1,0,0,0,0,177,1
+L0287,G067,2025-02-15,Metalurgia,23.4,3658,0,15,Coordenador de Custos,Evento Setorial,Qualificado Vendas,1,1,1,0,1,0,1,0,12,1
+L0288,G087,2025-10-21,Máquinas & Equipamentos,11.2,2413,0,15,Gerente Comercial,Inbound (Site),Proposta,3,3,0,0,0,0,0,0,101,0
+L0289,G037,2025-06-22,Metalurgia,40.8,4907,0,15,Coordenador de Custos,Indicação de Cliente,Qualificado Vendas,2,2,0,0,0,0,1,0,116,0
+L0290,G071,2025-09-20,Bens de Consumo,44.4,330,1,12,Gerente Financeiro,Indicação de Cliente,Qualificado Marketing,3,1,0,1,0,0,0,0,113,1
+L0291,G040,2025-05-08,Energia & Utilities,16.9,2004,0,25,Diretor Financeiro (CFO),Conteúdo Técnico,Novo,2,2,2,0,0,0,1,0,211,1
+L0292,G043,2025-08-16,Metalurgia,40.7,218,1,22,Diretor de Operações,Evento Setorial,Qualificado Vendas,3,3,0,2,0,0,0,0,71,0
+L0293,G037,2025-11-08,Construção Civil,45.5,4715,0,22,Gerente Comercial,Evento Setorial,Proposta,4,4,1,0,0,0,0,0,224,0
+L0294,G062,2025-07-03,Bens de Consumo,21.2,4768,1,8,Coordenador de Custos,Inbound (Site),Novo,4,4,0,0,0,1,0,0,3,0
+L0295,G013,2025-07-22,Metalurgia,19.9,2729,0,25,Gerente Financeiro,Conteúdo Técnico,Negociação,1,1,0,1,1,0,0,0,20,1
+L0296,G079,2025-10-23,Alimentos & Bebidas,32.2,2564,1,18,Coordenador de Custos,Conteúdo Técnico,Qualificado Vendas,7,2,0,1,0,1,0,0,89,0
+L0297,G048,2025-04-01,Energia & Utilities,13.7,2859,1,12,Analista de Precificação,Conteúdo Técnico,Qualificado Marketing,5,4,3,0,1,0,0,0,4,1
+L0298,G013,2025-02-08,Bens de Consumo,26.7,1163,0,12,Diretor de Operações,Indicação de Cliente,Novo,4,3,1,1,1,0,1,0,215,1
+L0299,G090,2025-02-21,Construção Civil,13.0,689,0,18,Coordenador de Custos,Evento Setorial,Novo,6,3,1,0,0,0,0,0,201,0
+L0300,G002,2025-08-25,Construção Civil,19.5,2907,0,8,Coordenador de Custos,Prospecção Ativa,Qualificado Marketing,2,1,1,1,1,0,0,0,17,1

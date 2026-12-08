@@ -3,10 +3,14 @@ FastAPI application for LeadScore AI REST API.
 Provides endpoints for lead scoring and model management.
 """
 
-from fastapi import FastAPI, HTTPException
+import os
+import secrets
+from fastapi import Depends, FastAPI, Header, HTTPException, Request
+from fastapi.exceptions import RequestValidationError
+from fastapi.responses import JSONResponse
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
-from typing import Dict, List, Optional, Any
+from typing import Dict, List, Literal, Optional, Any
 from contextlib import asynccontextmanager
 import logging
 from datetime import datetime
@@ -14,6 +18,8 @@ import asyncio
 from concurrent.futures import ThreadPoolExecutor
 import uvicorn
 
+from ..core import constants
+from ..core.config_manager import get_config
 from ..scoring.lead_scorer import LeadScorer
 from ..model.model_persistence import ModelPersistence
 
@@ -51,6 +57,8 @@ async def lifespan(app: FastAPI):
     """Manage application lifespan events."""
     # Startup
     logger.info("Starting LeadScore AI API...")
+    global executor
+    executor = ThreadPoolExecutor(max_workers=4)
     try:
         # Pre-load default scorer
         get_default_scorer()
@@ -63,6 +71,7 @@ async def lifespan(app: FastAPI):
     # Shutdown
     logger.info("Shutting down LeadScore AI API...")
     executor.shutdown(wait=True)
+    executor = None
 
 # Initialize FastAPI app
 app = FastAPI(
@@ -74,38 +83,73 @@ app = FastAPI(
     lifespan=lifespan
 )
 
-# Add CORS middleware
-app.add_middleware(
-    CORSMiddleware,
-    allow_origins=["*"],  # Configure appropriately for production
-    allow_credentials=True,
-    allow_methods=["*"],
-    allow_headers=["*"],
-)
+# CORS: only the origins listed in security.allowed_origins (config or
+# LEADSCORE_CORS_ORIGINS) may call the API from a browser. An empty list adds no CORS headers.
+_allowed_origins = get_config().get('security.allowed_origins', []) or []
+if _allowed_origins:
+    app.add_middleware(
+        CORSMiddleware,
+        allow_origins=_allowed_origins,
+        allow_credentials=False,
+        allow_methods=["GET", "POST"],
+        allow_headers=["Content-Type", "X-API-Key"],
+    )
 
-# Thread pool for CPU-intensive tasks
-executor = ThreadPoolExecutor(max_workers=4)
+
+@app.exception_handler(RequestValidationError)
+async def validation_error_handler(request: Request, exc: RequestValidationError) -> JSONResponse:
+    """Return where and why validation failed, without echoing the submitted values."""
+    problems = [
+        {"field": ".".join(str(part) for part in err["loc"] if part != "body"), "message": err["msg"], "type": err["type"]}
+        for err in exc.errors()
+    ]
+    return JSONResponse(status_code=422, content={"detail": problems})
+
+
+def verify_api_key(x_api_key: Optional[str] = Header(default=None)) -> None:
+    """Require the X-API-Key header when LEADSCORE_API_KEY is set (open otherwise)."""
+    expected = os.getenv("LEADSCORE_API_KEY")
+    if expected and not secrets.compare_digest(x_api_key or "", expected):
+        raise HTTPException(status_code=401, detail="Invalid or missing API key")
+
+
+# Thread pool for CPU-intensive tasks; created in the lifespan handler so the app can restart.
+executor: Optional[ThreadPoolExecutor] = None
 
 # Pydantic models for request/response
+def _choice(values):
+    """Literal type that only accepts the given category values."""
+    return Literal[tuple(values)]
+
+
+def _number(column: str, description: str):
+    """Required numeric field bounded by the validation range in constants."""
+    bounds = constants.NUMERIC_RANGES[column]
+    return Field(..., ge=bounds["min"], le=bounds["max"], allow_inf_nan=False, strict=True, description=description)
+
+
+Binary = Literal[0, 1]
+
+
 class LeadData(BaseModel):
-    """Lead data model for scoring requests."""
-    segmento: str = Field(..., description="Industrial segment")
-    faturamento_anual_milhoes: float = Field(..., description="Annual revenue in millions")
-    numero_SKUs: int = Field(..., description="Number of SKUs")
-    margem_media_setor: float = Field(..., description="Average sector margin")
-    exporta: int = Field(..., description="Export status (0/1)")
-    contact_role: str = Field(..., description="Contact person role")
-    lead_source: str = Field(..., description="Lead source")
-    crm_stage: str = Field(..., description="CRM pipeline stage")
-    emails_enviados: int = Field(..., description="Emails sent")
-    emails_abertos: int = Field(..., description="Emails opened")
-    emails_respondidos: int = Field(..., description="Emails responded")
-    reunioes_realizadas: int = Field(..., description="Meetings held")
-    download_whitepaper: int = Field(..., description="Whitepaper downloads (0/1)")
-    demo_solicitada: int = Field(..., description="Demo requested (0/1)")
-    problemas_reportados_precificacao: int = Field(..., description="Pricing problems reported (0/1)")
-    urgencia_projeto: int = Field(..., description="Project urgency (0/1)")
-    days_since_first_touch: int = Field(..., description="Days since first contact")
+    """Lead features. Field names follow the CRM schema (see README data schema)."""
+    segmento: _choice(constants.SEGMENTS) = Field(..., description="Industry segment")
+    faturamento_anual_milhoes: float = _number("faturamento_anual_milhoes", "Annual revenue in millions")
+    numero_SKUs: int = _number("numero_SKUs", "Number of SKUs")
+    margem_media_setor: float = _number("margem_media_setor", "Average sector margin (%)")
+    exporta: Binary = Field(..., description="Export status (0/1)")
+    contact_role: _choice(constants.CONTACT_ROLES) = Field(..., description="Contact person role")
+    lead_source: _choice(constants.LEAD_SOURCES) = Field(..., description="Lead source")
+    crm_stage: _choice(constants.CRM_STAGES) = Field(..., description="CRM pipeline stage")
+    emails_enviados: int = _number("emails_enviados", "Emails sent")
+    emails_abertos: int = _number("emails_abertos", "Emails opened")
+    emails_respondidos: int = _number("emails_respondidos", "Emails replied to")
+    reunioes_realizadas: int = _number("reunioes_realizadas", "Meetings held")
+    download_whitepaper: Binary = Field(..., description="Whitepaper downloaded (0/1)")
+    demo_solicitada: Binary = Field(..., description="Demo requested (0/1)")
+    problemas_reportados_precificacao: Binary = Field(..., description="Pricing problems reported (0/1)")
+    urgencia_projeto: Binary = Field(..., description="Project urgency (0/1)")
+    days_since_first_touch: int = _number("days_since_first_touch", "Days since first contact")
 
 class LeadScoreResponse(BaseModel):
     """Response model for lead scoring."""
@@ -119,7 +163,7 @@ class LeadScoreResponse(BaseModel):
 
 class BatchLeadRequest(BaseModel):
     """Request model for batch lead scoring."""
-    leads: List[LeadData] = Field(..., description="List of leads to score")
+    leads: List[LeadData] = Field(..., min_length=1, max_length=1000, description="Leads to score (1 to 1000)")
     model_name: Optional[str] = Field(None, description="Specific model to use")
     include_details: bool = Field(True, description="Include detailed scoring information")
 
@@ -149,6 +193,8 @@ class HealthResponse(BaseModel):
 
 def get_scorer(model_name: Optional[str] = None) -> LeadScorer:
     """Get scorer instance for specific model."""
+    if model_name == "":
+        raise HTTPException(status_code=422, detail="model_name must not be empty")
     if model_name is None:
         return get_default_scorer()
     
@@ -209,7 +255,7 @@ async def health_check():
             uptime_seconds=(datetime.now() - _app_start_time).total_seconds()
         )
 
-@app.post("/score/lead", response_model=LeadScoreResponse)
+@app.post("/score/lead", response_model=LeadScoreResponse, dependencies=[Depends(verify_api_key)])
 async def score_single_lead(
     lead_data: LeadData,
     model_name: Optional[str] = None
@@ -217,7 +263,7 @@ async def score_single_lead(
     """Score a single lead and return priority classification."""
     try:
         # Convert Pydantic model to dict
-        lead_dict = lead_data.dict()
+        lead_dict = lead_data.model_dump()
         
         # Score the lead
         result = await score_lead_async(lead_dict, model_name)
@@ -242,16 +288,18 @@ async def score_single_lead(
             }
         )
         
+    except HTTPException:
+        raise
     except Exception as e:
         logger.error(f"Error scoring lead: {str(e)}")
         raise HTTPException(status_code=500, detail=f"Scoring failed: {str(e)}")
 
-@app.post("/score/batch", response_model=BatchLeadResponse)
+@app.post("/score/batch", response_model=BatchLeadResponse, dependencies=[Depends(verify_api_key)])
 async def score_batch_leads(request: BatchLeadRequest):
     """Score multiple leads in batch."""
     try:
         # Convert leads to list of dicts
-        leads_data = [lead.dict() for lead in request.leads]
+        leads_data = [lead.model_dump() for lead in request.leads]
         
         # Score leads asynchronously
         tasks = [score_lead_async(lead_data, request.model_name) for lead_data in leads_data]
@@ -284,9 +332,9 @@ async def score_batch_leads(request: BatchLeadRequest):
         priorities = [r.priority for r in lead_responses]
         summary = {
             'total_leads': len(lead_responses),
-            'high_priority': priorities.count('High'),
-            'medium_priority': priorities.count('Medium'),
-            'low_priority': priorities.count('Low'),
+            'high_priority': priorities.count(constants.PRIORITY_HIGH),
+            'medium_priority': priorities.count(constants.PRIORITY_MEDIUM),
+            'low_priority': priorities.count(constants.PRIORITY_LOW),
             'average_probability': sum(r.conversion_probability for r in lead_responses) / len(lead_responses),
             'model_used': request.model_name or 'default'
         }
@@ -296,11 +344,13 @@ async def score_batch_leads(request: BatchLeadRequest):
             summary=summary
         )
         
+    except HTTPException:
+        raise
     except Exception as e:
         logger.error(f"Error in batch scoring: {str(e)}")
         raise HTTPException(status_code=500, detail=f"Batch scoring failed: {str(e)}")
 
-@app.get("/models", response_model=List[ModelInfo])
+@app.get("/models", response_model=List[ModelInfo], dependencies=[Depends(verify_api_key)])
 async def list_models():
     """List all available models."""
     try:
@@ -334,7 +384,7 @@ async def list_models():
         logger.error(f"Error listing models: {str(e)}")
         raise HTTPException(status_code=500, detail=f"Failed to list models: {str(e)}")
 
-@app.get("/models/{model_name}", response_model=ModelInfo)
+@app.get("/models/{model_name}", response_model=ModelInfo, dependencies=[Depends(verify_api_key)])
 async def get_model_info(model_name: str):
     """Get detailed information about a specific model."""
     try:
@@ -357,10 +407,11 @@ async def get_model_info(model_name: str):
 
 
 if __name__ == "__main__":
+    api_config = get_config().get_api_config()
     uvicorn.run(
         "src.api.main:app",
-        host="0.0.0.0",
-        port=8000,
-        reload=True,
-        log_level="info"
+        host=api_config.get("host", "127.0.0.1"),
+        port=int(api_config.get("port", 8000)),
+        reload=bool(api_config.get("debug", False)),
+        log_level="info",
     )

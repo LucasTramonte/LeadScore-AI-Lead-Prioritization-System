@@ -11,6 +11,7 @@ from pathlib import Path
 # Add src to path for imports
 sys.path.append(str(Path(__file__).parent / "src"))
 
+from src.model.model_persistence import ModelPersistence
 from src.scoring.lead_scorer import LeadScorer
 
 def main():
@@ -39,10 +40,12 @@ def main():
     }
     
     try:
-        # Load the latest model
+        # Load the most recently trained model
         print("Loading trained model...")
-        model_name = "leadscore_random_forest_20251015_132536"
-        scorer = LeadScorer(model_name)
+        latest = ModelPersistence().list_saved_models()
+        if len(latest) == 0:
+            raise FileNotFoundError("no trained model found in models/")
+        scorer = LeadScorer(latest.iloc[0]['model_name'])
         
         print("Sample Lead Data:")
         for key, value in sample_lead.items():

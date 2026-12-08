@@ -2,9 +2,10 @@
 # This file contains default settings that apply to all environments
 
 data:
-  path: "data/raw/"
-  file_name: "data.xlsx"
-  sheet_name: 1
+  path: "data/"
+  file_name: "leads.csv"   # anonymized dataset (see data/DATA_CARD.md)
+  sheet_name: 1            # only used for .xlsx files
+  group_column: "company_group"
 
 model:
   models_dir: "models"
@@ -12,6 +13,7 @@ model:
   random_state: 42
   cv_folds: 5
   outlier_multiplier: 1.5
+  optimization_trials: 50
 
 feature_engineering:
   engagement_weights:
@@ -20,12 +22,12 @@ feature_engineering:
     demo_weight: 0.2
 
 api:
-  host: "localhost"
+  host: "127.0.0.1"   # use 0.0.0.0 inside Docker (LEADSCORE_API_HOST)
   port: 8000
   debug: false
 
 webhook:
-  host: "localhost"
+  host: "127.0.0.1"
   port: 8001
 
 logging:
@@ -36,3 +38,8 @@ output:
   plots_dir: "outputs/plots"
   tables_dir: "outputs/tables"
   formats: ["png", "svg"]
+
+security:
+  # Browser origins allowed to call the API (comma-separated via LEADSCORE_CORS_ORIGINS).
+  allowed_origins:
+    - "http://localhost:8501"

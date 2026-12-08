@@ -76,3 +76,6 @@ outputs/tables/*.csv
 !outputs/tables/.gitkeep
 !data/raw/.gitkeep
 !models/.gitkeep
+
+# Secrets
+.env

@@ -4,10 +4,8 @@ Provides real-time lead scoring and priority classification.
 """
 
 import pandas as pd
-import numpy as np
-from typing import Dict, Any, Optional, List, Union, Tuple
+from typing import Dict, Any, Optional, List
 import logging
-from pathlib import Path
 
 from ..data.feature_engineering import FeatureEngineer
 from ..data.data_validator import DataValidator
@@ -318,7 +316,7 @@ class LeadScorer:
                 preprocessor = pipeline.named_steps['preprocessor']
                 
                 # Transform the data to get the actual feature names
-                X_transformed = preprocessor.transform(X)
+                preprocessor.transform(X)
                 
                 # Get feature importance
                 importance = pipeline.named_steps['classifier'].feature_importances_

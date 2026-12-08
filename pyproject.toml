@@ -1,0 +1,23 @@
+[project]
+name = "leadscore-ai"
+version = "1.0.0"
+description = "Machine learning pipeline, API and dashboard for B2B lead prioritization"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+filterwarnings = ["ignore::DeprecationWarning", "ignore::FutureWarning", "ignore::UserWarning"]
+markers = ["slow: trains a model (about a minute); deselect with -m 'not slow'"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+extend-exclude = ["notebooks"]
+
+[tool.ruff.lint]
+select = ["E9", "F63", "F7", "F82", "F401", "F811", "F841"]
+# Re-exports in package __init__ files are intentional.
+per-file-ignores = { "__init__.py" = ["F401"] }

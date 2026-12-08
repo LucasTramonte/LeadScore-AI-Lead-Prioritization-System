@@ -1,0 +1,33 @@
+feature,vif
+faturamento_anual_milhoes,1.0865499629106683
+numero_SKUs,1.1335915065434912
+margem_media_setor,1.1526090903197226
+emails_enviados,1.3789543466820815
+emails_abertos,1.3767832514198495
+emails_respondidos,1.1486935022712081
+reunioes_realizadas,1.1296677511614432
+days_since_first_touch,1.1311056612548818
+exporta,1.0590947207357182
+download_whitepaper,1.1426818506952978
+demo_solicitada,1.1486024766624554
+problemas_reportados_precificacao,1.154521668453389
+urgencia_projeto,1.0988953493961846
+segmento: Alimentos & Bebidas,1.7606974591595594
+segmento: Bens de Consumo,1.745510749630851
+segmento: Construção Civil,1.5876252214420064
+segmento: Energia & Utilities,1.6704163592887855
+segmento: Máquinas & Equipamentos,1.6451724911023096
+segmento: Químicos & Plásticos,1.6174530355467158
+contact_role: Analista de Precificação,1.6436268033073897
+contact_role: Coordenador de Custos,1.7149925313195102
+contact_role: Diretor Financeiro (CFO),1.6107271042260873
+contact_role: Diretor de Operações,1.6991972558528943
+contact_role: Gerente Financeiro,1.6750970948552706
+lead_source: Conteúdo Técnico,1.7960435947977393
+lead_source: Inbound (Site),1.6017087843545743
+lead_source: Indicação de Cliente,1.735896936618064
+lead_source: Prospecção Ativa,1.6576979355312764
+crm_stage: Negociação,1.3343422561980778
+crm_stage: Proposta,1.3798529566095812
+crm_stage: Qualificado Marketing,1.4691750129468306
+crm_stage: Qualificado Vendas,1.3851282705846002

@@ -4,13 +4,27 @@ Handles loading and initial processing of lead data from various sources.
 """
 
 import pandas as pd
-import numpy as np
 from datetime import datetime
 from typing import Optional, Dict, Any
 import logging
 from pathlib import Path
 
+from ..core import constants
+
 logger = logging.getLogger(__name__)
+
+
+def repair_excel_decimal(value: Any) -> float:
+    """Recover a decimal that Excel auto-converted into a date.
+
+    Spreadsheets in a day-first locale turn text such as ``11.6`` into the date
+    11 June. The original number is ``day + month / 10``, which is exact for values
+    with one decimal digit (``.1`` to ``.9``). Real numbers and numeric strings are
+    returned unchanged.
+    """
+    if isinstance(value, datetime):
+        return float(value.day + value.month / 10)
+    return float(value)
 
 
 class DataLoader:
@@ -26,7 +40,10 @@ class DataLoader:
             config: Configuration dictionary with data paths and settings
         """
         self.config = config or {}
-        self.data_path = self.config.get('data_path', 'data/raw/')
+        # `path` is the config key (data.path); `data_path` is kept for older callers.
+        self.data_path = self.config.get('path') or self.config.get('data_path', 'data/raw/')
+        self.file_name = self.config.get('file_name', 'data.xlsx')
+        self.sheet_name = self.config.get('sheet_name', 1)
         
     def load_excel_data(self, file_path: str, sheet_name: int = 1) -> pd.DataFrame:
         """
@@ -48,7 +65,7 @@ class DataLoader:
             # Handle the datetime conversion issue for revenue column
             if 'faturamento_anual_milhoes' in df.columns:
                 df['faturamento_anual_milhoes'] = df['faturamento_anual_milhoes'].apply(
-                    lambda x: float(x.day + x.month/10) if isinstance(x, datetime) else float(x)
+                    repair_excel_decimal
                 )
             
             # Convert created_at to datetime if it exists
@@ -62,6 +79,14 @@ class DataLoader:
             logger.error(f"Error loading data from {file_path}: {str(e)}")
             raise
     
+    def load_csv_data(self, file_path: str) -> pd.DataFrame:
+        """Load the anonymized CSV export (UTF-8)."""
+        df = pd.read_csv(file_path, encoding='utf-8')
+        if 'created_at' in df.columns:
+            df['created_at'] = pd.to_datetime(df['created_at'])
+        logger.info(f"Loaded {len(df)} records with {len(df.columns)} columns from {file_path}")
+        return df
+
     def load_default_data(self) -> pd.DataFrame:
         """
         Load the default dataset from the configured data path.
@@ -69,8 +94,10 @@ class DataLoader:
         Returns:
             DataFrame with the default lead dataset
         """
-        default_path = Path(self.data_path) / 'data.xlsx'
-        return self.load_excel_data(str(default_path))
+        default_path = Path(self.data_path) / self.file_name
+        if default_path.suffix.lower() == '.csv':
+            return self.load_csv_data(str(default_path))
+        return self.load_excel_data(str(default_path), sheet_name=self.sheet_name)
     
     def validate_required_columns(self, df: pd.DataFrame) -> bool:
         """
@@ -82,14 +109,7 @@ class DataLoader:
         Returns:
             True if all required columns are present
         """
-        required_columns = [
-            'segmento', 'faturamento_anual_milhoes', 'numero_SKUs', 'exporta',
-            'margem_media_setor', 'contact_role', 'lead_source', 'crm_stage',
-            'emails_enviados', 'emails_abertos', 'emails_respondidos',
-            'reunioes_realizadas', 'download_whitepaper', 'demo_solicitada',
-            'problemas_reportados_precificacao', 'urgencia_projeto',
-            'days_since_first_touch'
-        ]
+        required_columns = constants.REQUIRED_COLUMNS
         
         missing_columns = [col for col in required_columns if col not in df.columns]
         

@@ -1,294 +1,93 @@
 """
-Feature engineering module for the LeadScore AI system.
-Implements the advanced feature engineering pipeline based on notebook analysis.
+Feature engineering for the LeadScore AI system.
+
+Design rules (to keep evaluation honest and serving consistent):
+
+* every feature is a deterministic function of the same lead's raw columns;
+* nothing is fitted on the data (no maxima, quantiles or target statistics), so the
+  training and serving paths are identical and cross-validation cannot leak;
+* no category is hand-picked after looking at conversion rates.
+
+Scaling, outlier capping and one-hot encoding live in the sklearn pipeline
+(see ``ModelTrainer``), where they are fitted on training folds only.
 """
 
-import pandas as pd
-import numpy as np
-from typing import Optional, Dict, Any, Tuple
 import logging
+from typing import Any, Dict, Optional, Tuple
+
+import numpy as np
+import pandas as pd
 from sklearn.base import BaseEstimator, TransformerMixin
-from ..improvements.advanced_features import AdvancedFeatureEngineer
+
+from ..core import constants
 
 logger = logging.getLogger(__name__)
 
+ENGINEERED_NUMERIC = [
+    "email_open_rate",
+    "email_response_rate",
+    "total_touchpoints",
+    "touchpoints_per_30_days",
+    "log_revenue",
+    "log_skus",
+]
+
 
 class SimpleOutlierCapper(BaseEstimator, TransformerMixin):
-    """
-    Custom transformer for handling outliers using the IQR method.
-    """
-    
+    """Cap outliers with the IQR rule. Bounds are learned on the training data only."""
+
     def __init__(self, multiplier: float = 1.5):
-        """
-        Initialize outlier capper.
-        
-        Args:
-            multiplier: IQR multiplier for outlier detection (default: 1.5)
-        """
         self.multiplier = multiplier
         self.bounds_ = {}
-        
+
     def fit(self, X: pd.DataFrame, y=None):
-        """
-        Fit the outlier bounds on the training data.
-        
-        Args:
-            X: Training data
-            y: Target variable (unused)
-            
-        Returns:
-            self
-        """
+        self.bounds_ = {}
         for col in X.columns:
-            Q1 = X[col].quantile(0.25)
-            Q3 = X[col].quantile(0.75)
-            IQR = Q3 - Q1
-            lower_bound = Q1 - self.multiplier * IQR
-            upper_bound = Q3 + self.multiplier * IQR
-            self.bounds_[col] = {'lower': lower_bound, 'upper': upper_bound}
+            q1, q3 = X[col].quantile(0.25), X[col].quantile(0.75)
+            iqr = q3 - q1
+            self.bounds_[col] = {"lower": q1 - self.multiplier * iqr, "upper": q3 + self.multiplier * iqr}
         return self
-    
+
     def transform(self, X: pd.DataFrame) -> pd.DataFrame:
-        """
-        Transform data by capping outliers.
-        
-        Args:
-            X: Data to transform
-            
-        Returns:
-            Transformed data with outliers capped
-        """
-        X_transformed = X.copy()
+        out = X.copy()
         for col in X.columns:
             if col in self.bounds_:
-                lower = self.bounds_[col]['lower']
-                upper = self.bounds_[col]['upper']
-                X_transformed[col] = X_transformed[col].clip(lower=lower, upper=upper)
-        return X_transformed
+                out[col] = out[col].clip(lower=self.bounds_[col]["lower"], upper=self.bounds_[col]["upper"])
+        return out
 
 
 class FeatureEngineer:
-    """
-    Advanced feature engineering pipeline based on notebook analysis.
-    """
-    
+    """Adds simple, transparent ratios and counts to the raw lead columns."""
+
     def __init__(self, config: Optional[Dict[str, Any]] = None):
-        """
-        Initialize FeatureEngineer.
-        
-        Args:
-            config: Configuration dictionary
-        """
         self.config = config or {}
-        self.reference_stats = None
-        self.advanced_engineer = AdvancedFeatureEngineer()
-        
-    def create_enhanced_features(self, df: pd.DataFrame, 
-                                reference_stats: Optional[Dict[str, float]] = None) -> Tuple[pd.DataFrame, Dict[str, float]]:
-        """
-        Create enhanced features with interaction terms and advanced ratios.
-        Based on the feature engineering from the model development notebook.
-        
-        Args:
-            df: Input DataFrame
-            reference_stats: Reference statistics for normalization (from training set)
-            
-        Returns:
-            Tuple of (enhanced DataFrame, reference statistics)
-        """
-        df_enhanced = df.copy()
-        
-        # Calculate reference stats if not provided (for training set)
-        if reference_stats is None:
-            reference_stats = {
-                'max_revenue': df_enhanced['faturamento_anual_milhoes'].max(),
-                'max_skus': df_enhanced['numero_SKUs'].max(),
-                'max_margin': df_enhanced['margem_media_setor'].max(),
-                'max_meetings': df_enhanced['reunioes_realizadas'].max(),
-                'max_emails_sent': df_enhanced['emails_enviados'].max(),
-                'max_days': df_enhanced['days_since_first_touch'].max()
-            }
-        
-        # Basic engagement ratios
-        df_enhanced['email_open_rate'] = np.where(
-            df_enhanced['emails_enviados'] > 0, 
-            df_enhanced['emails_abertos'] / df_enhanced['emails_enviados'], 
-            0
+        # Kept for artifact compatibility: nothing is fitted, so this stays empty.
+        self.reference_stats: Dict[str, float] = {}
+
+    @staticmethod
+    def create_features(df: pd.DataFrame) -> pd.DataFrame:
+        out = df.copy()
+        sent = out["emails_enviados"].astype(float)
+        opened = out["emails_abertos"].astype(float)
+        out["email_open_rate"] = np.where(sent > 0, opened / sent.where(sent > 0, 1), 0.0)
+        out["email_response_rate"] = np.where(opened > 0, out["emails_respondidos"] / opened.where(opened > 0, 1), 0.0)
+        out["total_touchpoints"] = (
+            out["emails_enviados"] + out["reunioes_realizadas"] + out["download_whitepaper"] + out["demo_solicitada"]
         )
-        
-        df_enhanced['email_response_rate'] = np.where(
-            df_enhanced['emails_abertos'] > 0, 
-            df_enhanced['emails_respondidos'] / df_enhanced['emails_abertos'], 
-            0
-        )
-        
-        df_enhanced['meeting_conversion_rate'] = np.where(
-            df_enhanced['emails_enviados'] > 0,
-            df_enhanced['reunioes_realizadas'] / df_enhanced['emails_enviados'], 
-            0
-        )
-        
-        # Basic engagement score (for backward compatibility)
-        df_enhanced['engagement_score'] = (
-            (df_enhanced['reunioes_realizadas'] / reference_stats['max_meetings']) * 0.6 +
-            df_enhanced['download_whitepaper'] * 0.2 +
-            df_enhanced['demo_solicitada'] * 0.2
-        )
-        
-        # Proactive signals
-        df_enhanced['proactive_signals'] = (
-            df_enhanced['download_whitepaper'] + 
-            df_enhanced['demo_solicitada'] + 
-            df_enhanced['problemas_reportados_precificacao'] + 
-            df_enhanced['urgencia_projeto']
-        )
-        
-        # Total touchpoints
-        df_enhanced['total_touchpoints'] = (
-            df_enhanced['emails_enviados'] + 
-            df_enhanced['reunioes_realizadas'] + 
-            df_enhanced['download_whitepaper'] + 
-            df_enhanced['demo_solicitada']
-        )
-        
-        # Binary features
-        df_enhanced['is_recent_lead'] = (df_enhanced['days_since_first_touch'] <= 30).astype(int)
-        df_enhanced['is_warm_lead'] = df_enhanced['lead_source'].isin(['Indicação de Cliente', 'Evento Setorial']).astype(int)
-        df_enhanced['is_engaged_prospect'] = (
-            (df_enhanced['emails_respondidos'] > 0) | 
-            (df_enhanced['reunioes_realizadas'] > 0) |
-            (df_enhanced['demo_solicitada'] == 1)
-        ).astype(int)
-        
-        # Company size score
-        df_enhanced['company_size_score'] = (
-            (df_enhanced['faturamento_anual_milhoes'] / reference_stats['max_revenue']) * 0.4 +
-            (df_enhanced['numero_SKUs'] / reference_stats['max_skus']) * 0.3 +
-            (df_enhanced['margem_media_setor'] / reference_stats['max_margin']) * 0.3
-        )
-        
-        # High-value interaction features
-        df_enhanced['high_value_decision_maker'] = (
-            df_enhanced['segmento'].isin(['Energia & Utilities', 'Químicos & Plásticos']) &
-            df_enhanced['contact_role'].isin(['Diretor de Operações', 'Diretor Financeiro (CFO)'])
-        ).astype(int)
-        
-        df_enhanced['warm_lead_high_engagement'] = (
-            df_enhanced['lead_source'].isin(['Indicação de Cliente', 'Evento Setorial']) &
-            (df_enhanced['reunioes_realizadas'] > 0)
-        ).astype(int)
-        
-        # Time-based urgency features
-        df_enhanced['is_urgent_lead'] = (
-            (df_enhanced['days_since_first_touch'] <= 30) & 
-            (df_enhanced['urgencia_projeto'] == 1)
-        ).astype(int)
-        
-        # Company quality score
-        df_enhanced['company_quality_score'] = (
-            (df_enhanced['faturamento_anual_milhoes'] / reference_stats['max_revenue']) * 0.3 +
-            (df_enhanced['numero_SKUs'] / reference_stats['max_skus']) * 0.2 +
-            (df_enhanced['margem_media_setor'] / reference_stats['max_margin']) * 0.2 +
-            df_enhanced['exporta'] * 0.1 +
-            df_enhanced['segmento'].isin(['Energia & Utilities', 'Químicos & Plásticos']).astype(int) * 0.2
-        )
-        
-        # Advanced engagement score
-        df_enhanced['advanced_engagement_score'] = (
-            df_enhanced['email_open_rate'] * 0.15 +
-            df_enhanced['email_response_rate'] * 0.25 +
-            df_enhanced['meeting_conversion_rate'] * 0.3 +
-            df_enhanced['download_whitepaper'] * 0.1 +
-            df_enhanced['demo_solicitada'] * 0.1 +
-            df_enhanced['problemas_reportados_precificacao'] * 0.05 +
-            df_enhanced['urgencia_projeto'] * 0.05
-        )
-        
-        # Time decay factor
-        df_enhanced['time_decay_factor'] = 1 - (df_enhanced['days_since_first_touch'] / reference_stats['max_days'])
-        
-        # Lead quality composite score (most important feature from notebook)
-        df_enhanced['lead_quality_score'] = (
-            df_enhanced['advanced_engagement_score'] * 0.35 +
-            df_enhanced['company_quality_score'] * 0.25 +
-            df_enhanced['contact_role'].isin(['Diretor de Operações']).astype(int) * 0.15 +
-            df_enhanced['lead_source'].isin(['Indicação de Cliente', 'Evento Setorial']).astype(int) * 0.15 +
-            df_enhanced['time_decay_factor'] * 0.1
-        )
-        
-        logger.info(f"Enhanced features created. Dataset shape: {df_enhanced.shape}")
-        return df_enhanced, reference_stats
-    
-    def get_final_feature_set(self) -> Dict[str, list]:
-        """
-        Get the final feature set based on notebook analysis.
-        
-        Returns:
-            Dictionary with feature categories
-        """
-        # Get advanced features and merge with existing ones
-        advanced_features = self.advanced_engineer.get_feature_set()
-        
-        # Base features from original feature engineering
-        base_numeric = [
-            'days_since_first_touch',
-            'email_open_rate',
-            'advanced_engagement_score',
-            'company_quality_score'
-        ]
-        
-        # Advanced features (excluding duplicates)
-        advanced_numeric = [f for f in advanced_features['numeric_features'] if f not in base_numeric]
-        
-        # Base binary features
-        base_binary = [
-            'exporta',
-            'download_whitepaper',
-            'is_engaged_prospect'
-        ]
-        
-        # Advanced binary features (excluding duplicates)
-        advanced_binary = [f for f in advanced_features['binary_features'] if f not in base_binary]
-        
-        return {
-            'numeric_features': base_numeric + advanced_numeric,
-            'categorical_features': advanced_features['categorical_features'],
-            'binary_features': base_binary + advanced_binary
-        }
-    
+        out["touchpoints_per_30_days"] = out["total_touchpoints"] / (out["days_since_first_touch"] + 1) * 30
+        out["log_revenue"] = np.log1p(out["faturamento_anual_milhoes"])
+        out["log_skus"] = np.log1p(out["numero_SKUs"])
+        return out
+
     def fit_transform(self, df: pd.DataFrame) -> Tuple[pd.DataFrame, Dict[str, float]]:
-        """
-        Fit the feature engineer on training data and transform.
-        
-        Args:
-            df: Training DataFrame
-            
-        Returns:
-            Tuple of (transformed DataFrame, reference statistics)
-        """
-        # Apply advanced features first
-        df_advanced = self.advanced_engineer.fit_transform(df)
-        
-        # Then apply existing features
-        enhanced_df, self.reference_stats = self.create_enhanced_features(df_advanced)
-        return enhanced_df, self.reference_stats
-    
+        return self.create_features(df), self.reference_stats
+
     def transform(self, df: pd.DataFrame) -> pd.DataFrame:
-        """
-        Transform new data using fitted reference statistics.
-        
-        Args:
-            df: DataFrame to transform
-            
-        Returns:
-            Transformed DataFrame
-        """
-        if self.reference_stats is None:
-            raise ValueError("FeatureEngineer must be fitted before transform")
-        
-        # Apply advanced features first
-        df_advanced = self.advanced_engineer.fit_transform(df)
-        
-        # Then apply existing features
-        enhanced_df, _ = self.create_enhanced_features(df_advanced, self.reference_stats)
-        return enhanced_df
+        return self.create_features(df)
+
+    def get_final_feature_set(self) -> Dict[str, list]:
+        return {
+            "numeric_features": constants.NUMERIC_FEATURES + ENGINEERED_NUMERIC,
+            "categorical_features": list(constants.CATEGORICAL_FEATURES),
+            "binary_features": list(constants.BINARY_FEATURES),
+        }
