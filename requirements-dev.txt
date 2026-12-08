@@ -1,7 +1,7 @@
 -r requirements.txt
 # Evaluation + PDF report
 scipy>=1.11
-statsmodels>=0.14
+statsmodels>=0.15.0
 reportlab>=4.0
 # Tests and quality
 pytest>=8.0
